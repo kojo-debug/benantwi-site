@@ -377,8 +377,8 @@ export function Ventures() {
 /* ================= MINISTRY ================= */
 const JOURNEY = [
     { place: "Ghana", years: "2008 – 2012", t: "Youth President & Assistant Youth Pastor", o: "Power Chapel Worldwide" },
-    { place: "Finland", years: "Before 2016", t: "Associate Pastor", o: "Vantaa International Christian Fellowship" },
-    { place: "Finland", years: "Before 2016", t: "Head Pastor", o: "Myyrmäki branch, Vantaa International Christian Fellowship" },
+    { place: "Finland", years: "Until 2015", t: "Associate Pastor", o: "Vantaa International Christian Fellowship" },
+    { place: "Finland", years: "Until 2015", t: "Head Pastor", o: "Myyrmäki branch, Vantaa International Christian Fellowship" },
     { place: "United States", years: "2016 – 2018", t: "Associate Pastor", o: "King’s House, Connecticut" },
     { place: "United States", years: "2019 – 2021", t: "Head Pastor", o: "Power Chapel Worldwide, New York branch, which I started as a virtual church" },
 ]
