@@ -8,6 +8,7 @@ export const PAGES = [
     { n: "04", path: "/impact/", label: "Impact", blurb: "Results that stuck" },
     { n: "05", path: "/experience/", label: "Experience", blurb: "Thirteen years of reliability" },
     { n: "06", path: "/ventures/", label: "Ventures", blurb: "Ramah Solutions and beyond" },
+    { n: "07", path: "/ministry/", label: "Ministry", blurb: "Faith, service and preaching" },
 ]
 
 export const Arrow = ({ size = 15 }: { size?: number }) => (

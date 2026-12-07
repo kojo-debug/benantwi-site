@@ -6,6 +6,7 @@ import Casebook from "./components/Casebook"
 import VentureBridge from "./components/VentureBridge"
 import SkillsMatrix from "./components/SkillsMatrix"
 import OpsTerminal from "./components/OpsTerminal"
+import OpenBible from "./components/OpenBible"
 import { SITE, url } from "./site"
 
 const Sparkle = () => (
@@ -126,7 +127,7 @@ export function Home() {
                 <div className="wrap">
                     <Reveal>
                         <p className="eyebrow">Explore</p>
-                        <h2 className="h2">Six ways into my work.</h2>
+                        <h2 className="h2">Seven ways to get to know me.</h2>
                     </Reveal>
                     <nav className="index" aria-label="Site sections">
                         {PAGES.map((p, i) => (
@@ -366,6 +367,90 @@ export function Ventures() {
                             </Reveal>
                         ))}
                     </div>
+                </div>
+            </section>
+        </Page>
+    )
+}
+
+/* ================= MINISTRY ================= */
+const JOURNEY = [
+    { place: "Finland", roles: [
+        { t: "Associate Pastor", o: "Vantaa International Christian Fellowship, Vantaa" },
+        { t: "Head Pastor", o: "Myyrmäki branch, Vantaa International Christian Fellowship" },
+    ] },
+    { place: "United States", roles: [
+        { t: "Associate Pastor", o: "King’s House, Connecticut" },
+        { t: "Head Pastor", o: "Power Chapel Worldwide, New York branch" },
+    ] },
+]
+const PREACHED = ["Ghana", "Russia", "Ukraine", "Austria", "Germany", "United States"]
+export function Ministry() {
+    return (
+        <Page current="/ministry/">
+            <PageHero n="07" label="Ministry" title="Faith, service and a life of ministry." lede="Long before my work in technology and business, ministry was a central part of my life, and it remains so today." />
+            <section className="section sand">
+                <div className="wrap">
+                    <div className="about-grid">
+                        <Reveal className="sticky">
+                            <p className="eyebrow">Ordained minister</p>
+                            <h2 className="h2">A calling that has crossed continents.</h2>
+                            <OpenBible />
+                        </Reveal>
+                        <div className="about-copy">
+                            <Reveal>
+                                <p className="body">I am an ordained Reverend minister. During my years in Finland, I served as an associate pastor at Vantaa International Christian Fellowship and as head pastor of its Myyrmäki branch. After moving to the United States, I served as an associate pastor at King’s House in Connecticut and later, briefly, as head pastor of the New York branch of Power Chapel Worldwide.</p>
+                            </Reveal>
+                            <Reveal>
+                                <p className="body">Over the years, I have preached in Ghana, Russia, Ukraine, Austria, Germany, the United States and other places, and I have shared messages through webinars, podcasts and YouTube.</p>
+                            </Reveal>
+                        </div>
+                    </div>
+                    <div className="journey">
+                        {JOURNEY.map((j, i) => (
+                            <Reveal key={j.place} delay={i * 0.08} className="journey-col">
+                                <p className="eyebrow">{j.place}</p>
+                                {j.roles.map((r) => (
+                                    <div key={r.o} className="journey-row">
+                                        <span className="journey-dot" aria-hidden="true" />
+                                        <div>
+                                            <h3>{r.t}</h3>
+                                            <p>{r.o}</p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </Reveal>
+                        ))}
+                    </div>
+                </div>
+            </section>
+            <section className="section dark lab">
+                <div className="wrap">
+                    <div className="reach">
+                        <Reveal>
+                            <p className="eyebrow">Where I’ve preached</p>
+                            <ul className="places">
+                                {PREACHED.map((p) => (
+                                    <li key={p}>{p}</li>
+                                ))}
+                                <li className="more">and beyond</li>
+                            </ul>
+                        </Reveal>
+                        <Reveal delay={0.1}>
+                            <p className="eyebrow">Beyond the pulpit</p>
+                            <ul className="checks">
+                                {["Webinars", "Podcasts", "YouTube", "Teaching", "Encouragement"].map((c) => (
+                                    <li key={c}>
+                                        <Check /> {c}
+                                    </li>
+                                ))}
+                            </ul>
+                        </Reveal>
+                    </div>
+                    <Reveal delay={0.1} className="creed">
+                        <p className="creed-lead">Today, alongside my work in technology, business and product development, I continue to serve through preaching, teaching and encouragement.</p>
+                        <blockquote>My faith shapes how I lead, build and serve others, with integrity, compassion and a sense of responsibility to the people and communities around me.</blockquote>
+                    </Reveal>
                 </div>
             </section>
         </Page>
