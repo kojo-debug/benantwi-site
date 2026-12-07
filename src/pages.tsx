@@ -198,40 +198,107 @@ export function About() {
 }
 
 /* ================= EXPERTISE ================= */
-const ICONS: Record<string, JSX.Element> = {
-    ops: <path d="M4 18h16M6 14V8M10 14V5M14 14v-4M18 14V7" />,
-    incident: <path d="M12 3l9 16H3L12 3zM12 10v4M12 16.5v.5" />,
-    dr: <path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4" />,
-    ai: <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" />,
-    pm: <path d="M4 6h10M4 12h16M4 18h7M17 4l2 2 3-3" />,
-    venture: <path d="M5 19c3-1 5-3 6-6l5-5c2-2 4-2 4-2s0 2-2 4l-5 5c-3 1-5 3-6 6M14 10l-4-4" />,
-}
 const XP = [
-    { k: "ops", t: "IT operations leadership", d: "I lead global, 24/7 application and infrastructure operations: service delivery, SLA and KPI reporting, change and release readiness, and the teams that make it all work." },
-    { k: "incident", t: "Major incident and problem management", d: "When critical systems fail, I run the war room, coordinate engineers, vendors and executives, and drive root cause analysis so the same failure doesn’t happen twice." },
-    { k: "dr", t: "Disaster recovery and audit readiness", d: "I design and test recovery strategies that actually work, and keep applications audit-ready under SOC 2, IPCR and SOX, with every control evidenced." },
-    { k: "ai", t: "AI products and automation", d: "I build focused AI prototypes and automated workflows that cut repetitive work and help teams respond faster, while keeping people in control of key decisions." },
-    { k: "pm", t: "Project and program management", d: "As a PMP, I coordinate people, vendors, timelines and moving parts so complex work stays organized and accountable." },
-    { k: "venture", t: "Venture building", d: "I take new products and services from early idea through validation, positioning, prototype and launch planning." },
+    {
+        id: "operations",
+        t: "IT operations leadership",
+        lead: "I lead global, 24/7 application and infrastructure operations: service delivery, SLA and KPI reporting, change and release readiness, and the teams that make it all work.",
+        proof: ["24/7 operations for a 153-country network", "100+ offshore team members delivering through the managers I lead", "SLA and KPI reporting to business and IT leadership"],
+        link: { href: "/experience/", label: "See the roles behind it" },
+    },
+    {
+        id: "incidents",
+        t: "Major incident and problem management",
+        lead: "When critical systems fail, I run the war room, coordinate engineers, vendors and executives, and drive root cause analysis so the same failure doesn’t happen twice.",
+        proof: ["Escalation lead for business-critical outages", "War room, root cause analysis and executive updates until service is restored", "Vendor escalation and problem management to stop repeats"],
+        link: { href: "/ai-lab/", label: "See an incident workflow" },
+    },
+    {
+        id: "resilience",
+        t: "Disaster recovery and audit readiness",
+        lead: "I design and test recovery strategies that actually work, and keep applications audit-ready under SOC 2, IPCR and SOX, with every control evidenced.",
+        proof: ["Rebuilt a failing, person-dependent DR process, proven by a successful DR test", "Six recovery environments retired", "Owns SOC 2 and IPCR audit readiness; SOX-governed production experience"],
+        link: { href: "/impact/", label: "Read the case files" },
+    },
+    {
+        id: "ai",
+        t: "AI products and automation",
+        lead: "I build focused AI prototypes and automated workflows that cut repetitive work and help teams respond faster, while keeping people in control of key decisions.",
+        proof: ["Led the team project that brought AI agents into daily IT operations", "Builds the agents hands-on, with humans approving key actions", "Founder of Ramah AI RISE, AI training for professionals who don’t code"],
+        link: { href: "/ai-lab/", label: "Visit the AI Lab" },
+    },
+    {
+        id: "delivery",
+        t: "Project and program management",
+        lead: "As a PMP, I coordinate people, vendors, timelines and moving parts so complex work stays organized and accountable.",
+        proof: ["Project Management Professional (PMP), 2025", "Professional Scrum Master I (PSM I), 2018", "Delivered the STGWifi rollout from requirements through user acceptance testing"],
+        link: { href: "/experience/", label: "See certifications" },
+    },
+    {
+        id: "ventures",
+        t: "Venture building",
+        lead: "I take new products and services from early idea through validation, positioning, prototype and launch planning.",
+        proof: ["Founder and CEO of Ramah Solutions", "Six ventures and products across the United States and Ghana", "From bid intelligence for Texas contractors to exam prep for students in Ghana"],
+        link: { href: "/ventures/", label: "Explore the ventures" },
+    },
 ]
 export function Expertise() {
+    const [active, setActive] = React.useState(XP[0].id)
+    React.useEffect(() => {
+        if (typeof IntersectionObserver === "undefined") return
+        const io = new IntersectionObserver(
+            (es) => {
+                const v = es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
+                if (v) setActive(v.target.id)
+            },
+            { rootMargin: "-35% 0px -55% 0px" }
+        )
+        XP.forEach((x) => {
+            const el = document.getElementById(x.id)
+            if (el) io.observe(el)
+        })
+        return () => io.disconnect()
+    }, [])
     return (
         <Page current="/expertise/">
             <PageHero n="02" label="Expertise" title="What I bring to every engagement." lede="Six disciplines, one goal: technology that people and businesses can rely on." />
             <section className="section ivory">
-                <div className="wrap xp-grid">
-                    {XP.map((x, i) => (
-                        <Reveal key={x.k} delay={(i % 3) * 0.08} className="card xp-card" as="article">
-                            <span className="num">{String(i + 1).padStart(2, "0")}</span>
-                            <span className="icon">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                    {ICONS[x.k]}
-                                </svg>
-                            </span>
-                            <h3 className="h3">{x.t}</h3>
-                            <p>{x.d}</p>
-                        </Reveal>
-                    ))}
+                <div className="wrap ex-layout">
+                    <aside className="ex-index" aria-label="Disciplines">
+                        <p className="ex-index-label">Six disciplines</p>
+                        <ol>
+                            {XP.map((x, i) => (
+                                <li key={x.id}>
+                                    <a href={"#" + x.id} className={active === x.id ? "on" : ""} onClick={(e) => { e.preventDefault(); document.getElementById(x.id)?.scrollIntoView({ behavior: "smooth", block: "start" }) }}>
+                                        <span>{String(i + 1).padStart(2, "0")}</span>
+                                        {x.t}
+                                    </a>
+                                </li>
+                            ))}
+                        </ol>
+                    </aside>
+                    <div className="ex-list">
+                        {XP.map((x, i) => (
+                            <article key={x.id} id={x.id} className="ex-item">
+                                <Reveal>
+                                    <div className="ex-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</div>
+                                    <h2 className="ex-title">{x.t}</h2>
+                                    <p className="ex-lead">{x.lead}</p>
+                                    <div className="ex-proof">
+                                        <span className="ex-proof-label">In practice</span>
+                                        <ul>
+                                            {x.proof.map((p) => (
+                                                <li key={p}>{p}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                    <a className="ex-link" href={url(x.link.href)}>
+                                        {x.link.label} <Arrow />
+                                    </a>
+                                </Reveal>
+                            </article>
+                        ))}
+                    </div>
                 </div>
             </section>
         </Page>
@@ -304,7 +371,7 @@ export function Experience() {
                     <Reveal className="sec-head">
                         <div>
                             <p className="eyebrow">Expertise</p>
-                            <h2 className="h2">Skills & credentials.</h2>
+                            <h2 className="h2">Skills & certifications.</h2>
                         </div>
                         <p className="body">Four disciplines, fifteen-plus skills, backed by PMP and a graduate education in cloud and technology management.</p>
                     </Reveal>
