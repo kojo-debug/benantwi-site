@@ -1,5 +1,6 @@
 import * as React from "react"
-import { Page, PageHero, Reveal, PAGES, Arrow, LinkedIn, useInView } from "./components/Layout"
+import { motion, AnimatePresence } from "framer-motion"
+import { Page, PageHero, Reveal, PAGES, Arrow, ArrowRight, LinkedIn, useInView } from "./components/Layout"
 import GlowPortrait from "./components/GlowPortrait"
 import CareerRing from "./components/CareerRing"
 import Casebook from "./components/Casebook"
@@ -201,6 +202,7 @@ export function About() {
 const XP = [
     {
         id: "operations",
+        tag: "Running global, 24/7 service delivery",
         t: "IT operations leadership",
         lead: "I lead global, 24/7 application and infrastructure operations: service delivery, SLA and KPI reporting, change and release readiness, and the teams that make it all work.",
         proof: ["24/7 operations for a 153-country network", "100+ offshore team members delivering through the managers I lead", "SLA and KPI reporting to business and IT leadership"],
@@ -208,6 +210,7 @@ const XP = [
     },
     {
         id: "incidents",
+        tag: "Taking command when systems fail",
         t: "Major incident and problem management",
         lead: "When critical systems fail, I run the war room, coordinate engineers, vendors and executives, and drive root cause analysis so the same failure doesn’t happen twice.",
         proof: ["Escalation lead for business-critical outages", "War room, root cause analysis and executive updates until service is restored", "Vendor escalation and problem management to stop repeats"],
@@ -215,6 +218,7 @@ const XP = [
     },
     {
         id: "resilience",
+        tag: "Recovery that works, controls that hold",
         t: "Disaster recovery and audit readiness",
         lead: "I design and test recovery strategies that actually work, and keep applications audit-ready under SOC 2, IPCR and SOX, with every control evidenced.",
         proof: ["Rebuilt a failing, person-dependent DR process, proven by a successful DR test", "Six recovery environments retired", "Owns SOC 2 and IPCR audit readiness; SOX-governed production experience"],
@@ -222,6 +226,7 @@ const XP = [
     },
     {
         id: "ai",
+        tag: "Practical AI, with people in charge",
         t: "AI products and automation",
         lead: "I build focused AI prototypes and automated workflows that cut repetitive work and help teams respond faster, while keeping people in control of key decisions.",
         proof: ["Led the team project that brought AI agents into daily IT operations", "Builds the agents hands-on, with humans approving key actions", "Founder of Ramah AI RISE, AI training for professionals who don’t code"],
@@ -229,6 +234,7 @@ const XP = [
     },
     {
         id: "delivery",
+        tag: "Complex work, kept on track",
         t: "Project and program management",
         lead: "As a PMP, I coordinate people, vendors, timelines and moving parts so complex work stays organized and accountable.",
         proof: ["Project Management Professional (PMP), 2025", "Professional Scrum Master I (PSM I), 2018", "Delivered the STGWifi rollout from requirements through user acceptance testing"],
@@ -236,6 +242,7 @@ const XP = [
     },
     {
         id: "ventures",
+        tag: "From early idea to launch",
         t: "Venture building",
         lead: "I take new products and services from early idea through validation, positioning, prototype and launch planning.",
         proof: ["Founder and CEO of Ramah Solutions", "Six ventures and products across the United States and Ghana", "From bid intelligence for Texas contractors to exam prep for students in Ghana"],
@@ -243,61 +250,80 @@ const XP = [
     },
 ]
 export function Expertise() {
-    const [active, setActive] = React.useState(XP[0].id)
-    React.useEffect(() => {
-        if (typeof IntersectionObserver === "undefined") return
-        const io = new IntersectionObserver(
-            (es) => {
-                const v = es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
-                if (v) setActive(v.target.id)
-            },
-            { rootMargin: "-35% 0px -55% 0px" }
-        )
-        XP.forEach((x) => {
-            const el = document.getElementById(x.id)
-            if (el) io.observe(el)
-        })
-        return () => io.disconnect()
-    }, [])
+    const [open, setOpen] = React.useState<number | null>(null)
+    const track = React.useRef<HTMLDivElement>(null)
+    const panel = React.useRef<HTMLDivElement>(null)
+    const scroll = (d: number) => track.current?.scrollBy({ left: d * (track.current.clientWidth * 0.8), behavior: "smooth" })
+    const choose = (i: number) => {
+        setOpen(i)
+        const card = track.current?.children[i] as HTMLElement | undefined
+        card?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" })
+        setTimeout(() => panel.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 250)
+    }
+    const x = open === null ? null : XP[open]
     return (
         <Page current="/expertise/">
             <PageHero n="02" label="Expertise" title="What I bring to every engagement." lede="Six disciplines, one goal: technology that people and businesses can rely on." />
             <section className="section ivory">
-                <div className="wrap ex-layout">
-                    <aside className="ex-index" aria-label="Disciplines">
-                        <p className="ex-index-label">Six disciplines</p>
-                        <ol>
-                            {XP.map((x, i) => (
-                                <li key={x.id}>
-                                    <a href={"#" + x.id} className={active === x.id ? "on" : ""} onClick={(e) => { e.preventDefault(); document.getElementById(x.id)?.scrollIntoView({ behavior: "smooth", block: "start" }) }}>
-                                        <span>{String(i + 1).padStart(2, "0")}</span>
-                                        {x.t}
-                                    </a>
-                                </li>
-                            ))}
-                        </ol>
-                    </aside>
-                    <div className="ex-list">
-                        {XP.map((x, i) => (
-                            <article key={x.id} id={x.id} className="ex-item">
-                                <Reveal>
-                                    <div className="ex-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</div>
-                                    <h2 className="ex-title">{x.t}</h2>
-                                    <p className="ex-lead">{x.lead}</p>
-                                    <div className="ex-proof">
+                <div className="wrap">
+                    <Reveal className="sec-head">
+                        <div>
+                            <p className="eyebrow">Six disciplines</p>
+                            <h2 className="h2">Choose a discipline to open it.</h2>
+                        </div>
+                        <div className="car-arrows">
+                            <button onClick={() => scroll(-1)} aria-label="Scroll left">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                            </button>
+                            <button onClick={() => scroll(1)} aria-label="Scroll right">
+                                <ArrowRight size={20} />
+                            </button>
+                        </div>
+                    </Reveal>
+                    <div className="car" ref={track} role="list" onKeyDown={(e) => { if (e.key === "ArrowRight") scroll(1); if (e.key === "ArrowLeft") scroll(-1) }}>
+                        {XP.map((d, i) => (
+                            <button key={d.id} role="listitem" className={"car-card" + (open === i ? " on" : "")} onClick={() => choose(i)} aria-expanded={open === i} aria-controls="xp-panel">
+                                <span className="car-n">{String(i + 1).padStart(2, "0")}</span>
+                                <span className="car-title">{d.t}</span>
+                                <span className="car-tag">{d.tag}</span>
+                                <span className="car-open">
+                                    {open === i ? "Open" : "Open"} <Arrow />
+                                </span>
+                            </button>
+                        ))}
+                    </div>
+                    <div ref={panel} id="xp-panel" className="xp-panel-wrap" aria-live="polite">
+                        <AnimatePresence mode="wait">
+                            {x ? (
+                                <motion.div key={x.id} className="xp-panel" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
+                                    <div className="xp-panel-main">
+                                        <span className="xp-panel-n">{String((open as number) + 1).padStart(2, "0")} / 06</span>
+                                        <h3>{x.t}</h3>
+                                        <p>{x.lead}</p>
+                                        <a className="ex-link" href={url(x.link.href)}>
+                                            {x.link.label} <Arrow />
+                                        </a>
+                                    </div>
+                                    <div className="xp-panel-proof">
                                         <span className="ex-proof-label">In practice</span>
                                         <ul>
                                             {x.proof.map((p) => (
                                                 <li key={p}>{p}</li>
                                             ))}
                                         </ul>
+                                        <div className="xp-panel-nav">
+                                            <button onClick={() => choose(((open as number) + 5) % 6)}>← Previous</button>
+                                            <button onClick={() => choose(((open as number) + 1) % 6)}>Next →</button>
+                                            <button className="close" onClick={() => setOpen(null)} aria-label="Close">Close ✕</button>
+                                        </div>
                                     </div>
-                                    <a className="ex-link" href={url(x.link.href)}>
-                                        {x.link.label} <Arrow />
-                                    </a>
-                                </Reveal>
-                            </article>
-                        ))}
+                                </motion.div>
+                            ) : (
+                                <motion.p key="hint" className="xp-hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                                    Tap any card above to see what it looks like in practice.
+                                </motion.p>
+                            )}
+                        </AnimatePresence>
                     </div>
                 </div>
             </section>
