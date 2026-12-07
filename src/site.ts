@@ -6,4 +6,12 @@ export const SITE = {
 }
 
 // Builds an internal link that works whether the site lives at the domain root or in a sub-folder preview.
-export const url = (p: string) => import.meta.env.BASE_URL + p.replace(/^\//, "")
+export const HASH_MODE = import.meta.env.VITE_HASH === "1"
+export const url = (p: string) => {
+    if (HASH_MODE) {
+        if (/\.[a-z]+$/.test(p)) return "./" + p.replace(/^\//, "")
+        const k = p.replace(/\//g, "")
+        return "#" + (k || "home")
+    }
+    return import.meta.env.BASE_URL + p.replace(/^\//, "")
+}
