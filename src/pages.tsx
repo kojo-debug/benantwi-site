@@ -253,11 +253,8 @@ export function Expertise() {
     const [open, setOpen] = React.useState<number | null>(null)
     const track = React.useRef<HTMLDivElement>(null)
     const panel = React.useRef<HTMLDivElement>(null)
-    const scroll = (d: number) => track.current?.scrollBy({ left: d * (track.current.clientWidth * 0.8), behavior: "smooth" })
     const choose = (i: number) => {
         setOpen(i)
-        const card = track.current?.children[i] as HTMLElement | undefined
-        card?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" })
         setTimeout(() => panel.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 250)
     }
     const x = open === null ? null : XP[open]
@@ -271,23 +268,15 @@ export function Expertise() {
                             <p className="eyebrow">Six disciplines</p>
                             <h2 className="h2">Choose a discipline to open it.</h2>
                         </div>
-                        <div className="car-arrows">
-                            <button onClick={() => scroll(-1)} aria-label="Scroll left">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                            </button>
-                            <button onClick={() => scroll(1)} aria-label="Scroll right">
-                                <ArrowRight size={20} />
-                            </button>
-                        </div>
                     </Reveal>
-                    <div className="car" ref={track} role="list" onKeyDown={(e) => { if (e.key === "ArrowRight") scroll(1); if (e.key === "ArrowLeft") scroll(-1) }}>
+                    <div className="car" ref={track} role="list">
                         {XP.map((d, i) => (
                             <button key={d.id} role="listitem" className={"car-card" + (open === i ? " on" : "")} onClick={() => choose(i)} aria-expanded={open === i} aria-controls="xp-panel">
                                 <span className="car-n">{String(i + 1).padStart(2, "0")}</span>
                                 <span className="car-title">{d.t}</span>
                                 <span className="car-tag">{d.tag}</span>
                                 <span className="car-open">
-                                    {open === i ? "Open" : "Open"} <Arrow />
+                                    {open === i ? "Opened" : "Open"} <Arrow />
                                 </span>
                             </button>
                         ))}
