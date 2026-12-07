@@ -39,7 +39,10 @@
 }
 @media (max-width: 809px) {
   .home-hero {
-    padding: 140px 20px 56px;
+    padding: 108px 20px 48px;
+  }
+  .home-hero .wrap {
+    gap: 40px;
   }
   .portrait-box {
     height: 440px;
@@ -121,6 +124,29 @@
   }
   .stats {
     padding: 16px 20px 0;
+  }
+}
+@media (max-width: 560px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .stat {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+  }
+  .stat-n {
+    font-size: 44px;
+  }
+  .stat p {
+    margin: 0;
+    font-size: 14.5px;
+  }
+  .ticker {
+    padding: 16px 0;
   }
 }
 
@@ -482,7 +508,7 @@
     padding: 16px 20px 56px;
   }
   .ring-box {
-    height: 720px;
+    height: auto;
   }
 }
 .skills {
@@ -1583,4 +1609,55 @@
     padding-top: 24px;
     border-top: 1px solid rgba(14, 42, 34, 0.12);
   }
+}
+
+/* Career ring on phones: tappable role chips + card */
+.ring-mobile {
+  width: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 0%, #0f2e24 0%, #06140f 75%);
+  border: 1px solid rgba(191, 227, 207, 0.12);
+  color: var(--ivory);
+}
+.ring-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 18px 16px 4px;
+  scrollbar-width: none;
+}
+.ring-chips::-webkit-scrollbar {
+  display: none;
+}
+.ring-chips button {
+  flex: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 99px;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ivory);
+  background: rgba(6, 20, 15, 0.9);
+  border: 1px solid rgba(191, 227, 207, 0.24);
+}
+.ring-chips button span {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.7;
+}
+.ring-chips button.on {
+  background: var(--ivory);
+  color: var(--ink);
+  border-color: var(--ivory);
+  box-shadow: 0 0 30px rgba(127, 211, 166, 0.4);
+}
+.ring-card {
+  padding: 24px 18px 28px;
+  min-height: 330px;
 }

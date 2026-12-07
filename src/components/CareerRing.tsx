@@ -77,6 +77,20 @@ export default function CareerRing() {
             </motion.div>
         </AnimatePresence>
     )
+    if (small)
+        return (
+            <div ref={ref} className="ring-mobile">
+                <div className="ring-chips" role="tablist" aria-label="Career roles">
+                    {R.map((r, k) => (
+                        <button key={k} role="tab" aria-selected={sel === k} className={sel === k ? "on" : ""} onClick={() => pick(k)}>
+                            <span>{r.short}</span>
+                            {r.org.split(" (")[0].split(" ·")[0].replace(" IT World Headquarters", "").replace(" Realty Corp", "").replace(" LLC", "")}
+                        </button>
+                    ))}
+                </div>
+                <div className="ring-card">{card}</div>
+            </div>
+        )
     return (
         <div ref={ref} style={{ width: "100%", height: "100%", position: "relative", overflow: "hidden", borderRadius: 28, background: "radial-gradient(ellipse at 50% 50%, #0F2E24 0%, #06140F 72%)", color: "#F6F3EC" }}>
             <svg width={size.w} height={size.h} style={{ position: "absolute", inset: 0 }} aria-hidden="true">

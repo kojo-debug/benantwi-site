@@ -35,8 +35,20 @@ export const LinkedIn = () => (
 )
 
 export function Nav({ current }: { current?: string }) {
+    const [open, setOpen] = React.useState(false)
+    React.useEffect(() => {
+        document.body.style.overflow = open ? "hidden" : ""
+        const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false)
+        window.addEventListener("keydown", onKey)
+        const onHash = () => setOpen(false)
+        window.addEventListener("hashchange", onHash)
+        return () => {
+            window.removeEventListener("keydown", onKey)
+            window.removeEventListener("hashchange", onHash)
+        }
+    }, [open])
     return (
-        <header className="nav">
+        <header className={"nav" + (open ? " open" : "")}>
             <div className="nav-shell">
                 <nav className="nav-inner" aria-label="Main">
                     <a className="brand" href={url("/")}>
@@ -49,10 +61,34 @@ export function Nav({ current }: { current?: string }) {
                             </a>
                         ))}
                     </div>
-                    <a className="btn btn-light" href="#contact">
+                    <a className="btn btn-light nav-cta" href="#contact">
                         Get in touch
                     </a>
+                    <button className="menu-btn" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
+                        <span />
+                        <span />
+                    </button>
                 </nav>
+            </div>
+            <div id="mobile-menu" className="mobile-menu" hidden={!open}>
+                <ol>
+                    <li>
+                        <a href={url("/")} onClick={() => setOpen(false)} aria-current={!current ? "page" : undefined}>
+                            <span>00</span>Home
+                        </a>
+                    </li>
+                    {PAGES.map((p) => (
+                        <li key={p.path}>
+                            <a href={url(p.path)} onClick={() => setOpen(false)} aria-current={current === p.path ? "page" : undefined}>
+                                <span>{p.n}</span>
+                                {p.label}
+                            </a>
+                        </li>
+                    ))}
+                </ol>
+                <a className="btn btn-light" href="#contact" onClick={() => setOpen(false)}>
+                    Get in touch <Arrow />
+                </a>
             </div>
         </header>
     )
