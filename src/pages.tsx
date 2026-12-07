@@ -376,10 +376,10 @@ export function Ventures() {
 
 /* ================= MINISTRY ================= */
 const JOURNEY = [
-    { place: "Finland", t: "Associate Pastor", o: "Vantaa International Christian Fellowship" },
-    { place: "Finland", t: "Head Pastor", o: "Myyrmäki branch, Vantaa International Christian Fellowship" },
-    { place: "United States", t: "Associate Pastor", o: "King’s House, Connecticut" },
-    { place: "United States", t: "Head Pastor", o: "Power Chapel Worldwide, New York branch" },
+    { place: "Finland", years: "Before 2016", t: "Associate Pastor", o: "Vantaa International Christian Fellowship" },
+    { place: "Finland", years: "Before 2016", t: "Head Pastor", o: "Myyrmäki branch, Vantaa International Christian Fellowship" },
+    { place: "United States", years: "2016 – 2018", t: "Associate Pastor", o: "King’s House, Connecticut" },
+    { place: "United States", years: "2019 – 2021", t: "Head Pastor", o: "Power Chapel Worldwide, New York branch, which I started as a virtual church" },
 ]
 const PREACHED = ["Ghana", "Russia", "Ukraine", "Austria", "Germany", "United States"]
 const Church = () => (
@@ -420,12 +420,13 @@ export function Ministry() {
                             <p className="eyebrow">Pastoral journey</p>
                             <h2 className="h2">Four pulpits, two continents.</h2>
                         </div>
-                        <p className="body">From an international fellowship in Finland to congregations in Connecticut and New York.</p>
+                        <p className="body">Past pastoral roles, from an international fellowship in Finland to congregations in Connecticut and New York.</p>
                     </Reveal>
                     <ol className="path">
                         {JOURNEY.map((j, i) => (
                             <Reveal as="li" key={j.o} delay={i * 0.1} className="path-step">
                                 <span className="path-dot" aria-hidden="true" />
+                                <span className="path-years">{j.years}</span>
                                 <span className="path-place">{j.place}</span>
                                 <h3>{j.t}</h3>
                                 <p>{j.o}</p>
@@ -493,7 +494,7 @@ export function Ministry() {
                         <Reveal delay={0.1}>
                             <p className="eyebrow light">Beyond the pulpit</p>
                             <ul className="checks">
-                                {["Webinars", "Podcasts", "YouTube", "Teaching", "Encouragement"].map((c) => (
+                                {["Webinars", "Podcasts", "Teaching", "Encouragement"].map((c) => (
                                     <li key={c}>
                                         <Check /> {c}
                                     </li>

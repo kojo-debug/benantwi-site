@@ -771,8 +771,13 @@
   border: 2px solid var(--green-deep);
   box-shadow: 0 0 0 5px rgba(30, 122, 82, 0.1);
 }
-.path-step:last-child .path-dot {
-  background: var(--green-deep);
+.path-years {
+  display: block;
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--ink);
+  margin-bottom: 8px;
 }
 .path-place {
   font-size: 12px;
