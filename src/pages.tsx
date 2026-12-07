@@ -7,6 +7,7 @@ import VentureBridge from "./components/VentureBridge"
 import SkillsMatrix from "./components/SkillsMatrix"
 import OpsTerminal from "./components/OpsTerminal"
 import OpenBible from "./components/OpenBible"
+import OutreachField from "./components/OutreachField"
 import { SITE, url } from "./site"
 
 const Sparkle = () => (
@@ -375,60 +376,113 @@ export function Ventures() {
 
 /* ================= MINISTRY ================= */
 const JOURNEY = [
-    { place: "Finland", roles: [
-        { t: "Associate Pastor", o: "Vantaa International Christian Fellowship, Vantaa" },
-        { t: "Head Pastor", o: "Myyrmäki branch, Vantaa International Christian Fellowship" },
-    ] },
-    { place: "United States", roles: [
-        { t: "Associate Pastor", o: "King’s House, Connecticut" },
-        { t: "Head Pastor", o: "Power Chapel Worldwide, New York branch" },
-    ] },
+    { place: "Finland", t: "Associate Pastor", o: "Vantaa International Christian Fellowship" },
+    { place: "Finland", t: "Head Pastor", o: "Myyrmäki branch, Vantaa International Christian Fellowship" },
+    { place: "United States", t: "Associate Pastor", o: "King’s House, Connecticut" },
+    { place: "United States", t: "Head Pastor", o: "Power Chapel Worldwide, New York branch" },
 ]
 const PREACHED = ["Ghana", "Russia", "Ukraine", "Austria", "Germany", "United States"]
+const Church = () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 2v4M10 4h4M5 21V11l7-5 7 5v10M9 21v-5h6v5M3 21h18" />
+    </svg>
+)
+const Health = () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z" />
+    </svg>
+)
 export function Ministry() {
     return (
         <Page current="/ministry/">
             <PageHero n="07" label="Ministry" title="Faith, service and a life of ministry." lede="Long before my work in technology and business, ministry was a central part of my life, and it remains so today." />
+
             <section className="section sand">
-                <div className="wrap">
-                    <div className="about-grid">
-                        <Reveal className="sticky">
-                            <p className="eyebrow">Ordained minister</p>
-                            <h2 className="h2">A calling that has crossed continents.</h2>
-                            <OpenBible />
-                        </Reveal>
-                        <div className="about-copy">
-                            <Reveal>
-                                <p className="body">I am an ordained Reverend minister. During my years in Finland, I served as an associate pastor at Vantaa International Christian Fellowship and as head pastor of its Myyrmäki branch. After moving to the United States, I served as an associate pastor at King’s House in Connecticut and later, briefly, as head pastor of the New York branch of Power Chapel Worldwide.</p>
-                            </Reveal>
-                            <Reveal>
-                                <p className="body">Over the years, I have preached in Ghana, Russia, Ukraine, Austria, Germany, the United States and other places, and I have shared messages through webinars, podcasts and YouTube.</p>
-                            </Reveal>
+                <div className="wrap min-intro">
+                    <Reveal>
+                        <p className="eyebrow">Ordained minister</p>
+                        <h2 className="h2">A calling that has crossed continents.</h2>
+                        <div className="about-copy" style={{ marginTop: 28 }}>
+                            <p className="body">I am an ordained Reverend minister. My ministry began in Finland, continued in the United States and has always kept a strong connection to Ghana.</p>
+                            <p className="body">Alongside pastoring, much of my ministry has been rural outreach and church planting, and preaching and teaching wherever I am invited, in person and online.</p>
                         </div>
-                    </div>
-                    <div className="journey">
+                    </Reveal>
+                    <Reveal delay={0.1}>
+                        <OpenBible />
+                    </Reveal>
+                </div>
+            </section>
+
+            <section className="section ivory">
+                <div className="wrap">
+                    <Reveal className="sec-head">
+                        <div>
+                            <p className="eyebrow">Pastoral journey</p>
+                            <h2 className="h2">Four pulpits, two continents.</h2>
+                        </div>
+                        <p className="body">From an international fellowship in Finland to congregations in Connecticut and New York.</p>
+                    </Reveal>
+                    <ol className="path">
                         {JOURNEY.map((j, i) => (
-                            <Reveal key={j.place} delay={i * 0.08} className="journey-col">
-                                <p className="eyebrow">{j.place}</p>
-                                {j.roles.map((r) => (
-                                    <div key={r.o} className="journey-row">
-                                        <span className="journey-dot" aria-hidden="true" />
-                                        <div>
-                                            <h3>{r.t}</h3>
-                                            <p>{r.o}</p>
-                                        </div>
-                                    </div>
-                                ))}
+                            <Reveal as="li" key={j.o} delay={i * 0.1} className="path-step">
+                                <span className="path-dot" aria-hidden="true" />
+                                <span className="path-place">{j.place}</span>
+                                <h3>{j.t}</h3>
+                                <p>{j.o}</p>
                             </Reveal>
                         ))}
+                    </ol>
+                </div>
+            </section>
+
+            <section className="section dark lab">
+                <div className="wrap">
+                    <div className="cion">
+                        <Reveal>
+                            <p className="eyebrow">Rural outreach · Ghana</p>
+                            <h2 className="h2">Planting churches where few others reach.</h2>
+                            <p className="body" style={{ marginTop: 20 }}>
+                                In 2009, I helped found the <strong style={{ color: "var(--ivory)", fontWeight: 600 }}>Calvary Intercessors Outreach Network</strong>, a ministry devoted to rural Ghana. Together we have planted more than 50 churches in communities that are often overlooked, and we carry practical care alongside the gospel.
+                            </p>
+                            <div className="cion-stats">
+                                <div>
+                                    <span className="cion-n">2009</span>
+                                    <span className="cion-l">Founding member since the start</span>
+                                </div>
+                                <div>
+                                    <span className="cion-n">50+</span>
+                                    <span className="cion-l">Churches planted in rural Ghana</span>
+                                </div>
+                            </div>
+                        </Reveal>
+                        <Reveal delay={0.1}>
+                            <OutreachField />
+                        </Reveal>
+                    </div>
+                    <div className="cion-cards">
+                        <Reveal className="cion-card" as="article">
+                            <span className="cion-icon">
+                                <Church />
+                            </span>
+                            <h3>Church planting</h3>
+                            <p>Establishing local congregations in rural villages, so communities have a place to gather, worship and grow together.</p>
+                        </Reveal>
+                        <Reveal className="cion-card" as="article" delay={0.1}>
+                            <span className="cion-icon">
+                                <Health />
+                            </span>
+                            <h3>Health drives</h3>
+                            <p>Sending doctors, nurses, medicine and clothing to rural communities in Ghana where care and supplies are hard to come by.</p>
+                        </Reveal>
                     </div>
                 </div>
             </section>
-            <section className="section dark lab">
+
+            <section className="section" style={{ background: "var(--ink)", color: "var(--ivory)" }}>
                 <div className="wrap">
                     <div className="reach">
                         <Reveal>
-                            <p className="eyebrow">Where I’ve preached</p>
+                            <p className="eyebrow light">Where I’ve preached</p>
                             <ul className="places">
                                 {PREACHED.map((p) => (
                                     <li key={p}>{p}</li>
@@ -437,7 +491,7 @@ export function Ministry() {
                             </ul>
                         </Reveal>
                         <Reveal delay={0.1}>
-                            <p className="eyebrow">Beyond the pulpit</p>
+                            <p className="eyebrow light">Beyond the pulpit</p>
                             <ul className="checks">
                                 {["Webinars", "Podcasts", "YouTube", "Teaching", "Encouragement"].map((c) => (
                                     <li key={c}>
