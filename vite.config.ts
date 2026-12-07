@@ -5,6 +5,7 @@ import { resolve } from "path"
 const pages = ["index", "about/index", "expertise/index", "ai-lab/index", "impact/index", "experience/index", "ventures/index", "404"]
 
 export default defineConfig({
+    base: process.env.BASE || "/",
     plugins: [react()],
     build: {
         rollupOptions: {

@@ -6,7 +6,7 @@ import Casebook from "./components/Casebook"
 import VentureBridge from "./components/VentureBridge"
 import SkillsMatrix from "./components/SkillsMatrix"
 import OpsTerminal from "./components/OpsTerminal"
-import { SITE } from "./site"
+import { SITE, url } from "./site"
 
 const Sparkle = () => (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -131,7 +131,7 @@ export function Home() {
                     <nav className="index" aria-label="Site sections">
                         {PAGES.map((p, i) => (
                             <Reveal key={p.path} delay={i * 0.05}>
-                                <a href={p.path}>
+                                <a href={url(p.path)}>
                                     <span className="n">{p.n}</span>
                                     <span className="t">{p.label}</span>
                                     <span className="b">{p.blurb}</span>
@@ -387,7 +387,7 @@ export function NotFound() {
                     <p className="body lede" style={{ margin: "20px auto 32px" }}>
                         The link may be old or mistyped. Everything else is up and running.
                     </p>
-                    <a className="btn btn-light" href="/">
+                    <a className="btn btn-light" href={url("/")}>
                         Back to home <Arrow />
                     </a>
                 </div>

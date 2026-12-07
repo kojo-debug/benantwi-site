@@ -1,5 +1,5 @@
 import * as React from "react"
-import { SITE } from "../site"
+import { SITE, url } from "../site"
 
 export const PAGES = [
     { n: "01", path: "/about/", label: "About", blurb: "The operator behind the systems" },
@@ -38,12 +38,12 @@ export function Nav({ current }: { current?: string }) {
         <header className="nav">
             <div className="nav-shell">
                 <nav className="nav-inner" aria-label="Main">
-                    <a className="brand" href="/">
+                    <a className="brand" href={url("/")}>
                         Benjamin Antwi
                     </a>
                     <div className="nav-links">
                         {PAGES.map((p) => (
-                            <a key={p.path} href={p.path} aria-current={current === p.path ? "page" : undefined}>
+                            <a key={p.path} href={url(p.path)} aria-current={current === p.path ? "page" : undefined}>
                                 {p.label}
                             </a>
                         ))}
@@ -125,7 +125,7 @@ export function PageHero({ n, label, title, lede }: { n: string; label: string; 
 export function NextPage({ current }: { current: string }) {
     const i = PAGES.findIndex((p) => p.path === current)
     const next = i >= 0 && i < PAGES.length - 1 ? PAGES[i + 1] : null
-    const href = next ? next.path : "/"
+    const href = url(next ? next.path : "/")
     return (
         <section className="next">
             <a className="next-inner" href={href}>

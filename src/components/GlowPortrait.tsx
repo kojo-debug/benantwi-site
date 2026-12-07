@@ -1,7 +1,8 @@
 import * as React from "react"
+import { url } from "../site"
 import { motion, useMotionValue, useSpring, useTransform, useInView, useReducedMotion } from "framer-motion"
 
-export default function GlowPortrait({ src = "/portrait.jpg" }: { src?: string }) {
+export default function GlowPortrait({ src = url("/portrait.jpg") }: { src?: string }) {
     const ref = React.useRef<HTMLDivElement>(null)
     const [hover, setHover] = React.useState(false)
     const inView = useInView(ref)
