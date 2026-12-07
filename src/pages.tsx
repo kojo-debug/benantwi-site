@@ -376,6 +376,7 @@ export function Ventures() {
 
 /* ================= MINISTRY ================= */
 const JOURNEY = [
+    { place: "Ghana", years: "2008 – 2012", t: "Youth President & Assistant Youth Pastor", o: "Power Chapel Worldwide" },
     { place: "Finland", years: "Before 2016", t: "Associate Pastor", o: "Vantaa International Christian Fellowship" },
     { place: "Finland", years: "Before 2016", t: "Head Pastor", o: "Myyrmäki branch, Vantaa International Christian Fellowship" },
     { place: "United States", years: "2016 – 2018", t: "Associate Pastor", o: "King’s House, Connecticut" },
@@ -403,7 +404,7 @@ export function Ministry() {
                         <p className="eyebrow">Ordained minister</p>
                         <h2 className="h2">A calling that has crossed continents.</h2>
                         <div className="about-copy" style={{ marginTop: 28 }}>
-                            <p className="body">I am an ordained Reverend minister. My ministry began in Finland, continued in the United States and has always kept a strong connection to Ghana.</p>
+                            <p className="body">I am an ordained Reverend minister. My ministry began in youth leadership at Power Chapel Worldwide in Ghana, continued through pastoral roles in Finland and the United States, and has always kept a strong connection to Ghana.</p>
                             <p className="body">Alongside pastoring, much of my ministry has been rural outreach and church planting, and preaching and teaching wherever I am invited, in person and online.</p>
                         </div>
                     </Reveal>
@@ -418,9 +419,9 @@ export function Ministry() {
                     <Reveal className="sec-head">
                         <div>
                             <p className="eyebrow">Pastoral journey</p>
-                            <h2 className="h2">Four pulpits, two continents.</h2>
+                            <h2 className="h2">From youth ministry to the pulpit.</h2>
                         </div>
-                        <p className="body">Past pastoral roles, from an international fellowship in Finland to congregations in Connecticut and New York.</p>
+                        <p className="body">Past ministry roles, from leading young people at Power Chapel Worldwide in Ghana to pastoring in Finland, Connecticut and New York.</p>
                     </Reveal>
                     <ol className="path">
                         {JOURNEY.map((j, i) => (

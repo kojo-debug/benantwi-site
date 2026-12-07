@@ -743,7 +743,7 @@
   padding: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 20px;
   position: relative;
 }
@@ -790,7 +790,7 @@
   margin: 10px 0 6px;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: 30px;
+  font-size: 26px;
   line-height: 1.1;
 }
 .path-step p {
