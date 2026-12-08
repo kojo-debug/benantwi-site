@@ -81,7 +81,7 @@ export function Home() {
                                 <br />
                                 Incident commander.
                                 <br />
-                                AI builder.
+                                AI Manager.
                             </h1>
                         </Reveal>
                         <Reveal delay={0.16}>
