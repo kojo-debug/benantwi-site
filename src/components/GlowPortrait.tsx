@@ -40,14 +40,6 @@ export default function GlowPortrait({ src = url("/portrait.jpg") }: { src?: str
                 <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 27, overflow: "hidden", background: "#0B1F18" }}>
                     <img src={src} alt="Portrait of Benjamin Antwi" width={960} height={960} draggable={false} fetchPriority="high" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block", userSelect: "none" }} />
                     <motion.div aria-hidden="true" style={{ position: "absolute", inset: 0, background: sheen, mixBlendMode: "soft-light" }} />
-                    <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(6,20,15,0) 55%, rgba(6,20,15,0.75) 100%)" }} />
-                    <div style={{ position: "absolute", left: 20, right: 20, bottom: 20, display: "flex", alignItems: "center", gap: 10, padding: "12px 16px", borderRadius: 14, background: "rgba(6,20,15,0.55)", backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)", border: "1px solid rgba(191,227,207,0.18)", transform: "translateZ(40px)" }}>
-                        <motion.span animate={{ scale: [1, 1.5, 1], opacity: [1, 0.6, 1] }} transition={{ duration: 1.8, repeat: Infinity }} style={{ width: 8, height: 8, borderRadius: 8, background: "#7FD3A6", boxShadow: "0 0 12px #7FD3A6", flexShrink: 0 }} />
-                        <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
-                            <span style={{ fontFamily: "var(--serif)", fontSize: 22, color: "#F6F3EC", lineHeight: 1 }}>Benjamin Antwi</span>
-                            <span style={{ fontFamily: "var(--mono)", fontSize: 10.5, letterSpacing: "0.08em", color: "#BFE3CF", lineHeight: 1.3 }}>AI · OPERATIONS · INCIDENT MANAGEMENT</span>
-                        </div>
-                    </div>
                 </div>
             </motion.div>
         </div>
