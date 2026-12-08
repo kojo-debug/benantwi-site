@@ -32,9 +32,11 @@
     grid-template-columns: 1fr;
   }
   .portrait-box {
-    justify-self: stretch;
-    max-width: none;
-    height: 520px;
+    justify-self: start;
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    aspect-ratio: 1 / 1;
   }
 }
 @media (max-width: 809px) {
@@ -45,7 +47,7 @@
     gap: 40px;
   }
   .portrait-box {
-    height: 440px;
+    max-width: none;
   }
 }
 
