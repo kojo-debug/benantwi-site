@@ -41,7 +41,7 @@ function CountUp({ to, suffix }: { to: number; suffix: string }) {
         let raf = 0
         const t0 = performance.now()
         const tick = (t: number) => {
-            const p = Math.min(1, (t - t0) / 1400)
+            const p = Math.max(0, Math.min(1, (t - t0) / 1400)) // the first frame can be stamped before t0
             setV(Math.round(to * (1 - Math.pow(1 - p, 3))))
             if (p < 1) raf = requestAnimationFrame(tick)
         }
