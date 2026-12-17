@@ -776,17 +776,248 @@
 
 /* ---------- Experience ---------- */
 .ring-sec {
-  padding: 24px 40px 96px;
+  padding: 0 40px 72px;
 }
 .ring-box {
   height: 760px;
 }
-@media (max-width: 809px) {
-  .ring-sec {
-    padding: 16px 20px 56px;
+.cr {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  color: var(--ivory);
+  border-radius: 28px;
+  background: radial-gradient(ellipse at 50% 45%, #0f2e24 0%, rgba(15, 46, 36, 0) 68%);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cr:active {
+  cursor: grabbing;
+}
+.cr-dial {
+  position: relative;
+}
+.cr-dial > svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.cr [role="tab"] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 99px;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--ivory);
+  background: #0b211a;
+  border: 1px solid rgba(191, 227, 207, 0.32);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  transition: background 0.35s, color 0.35s, border-color 0.35s, box-shadow 0.35s;
+}
+.cr [role="tab"] b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1;
+  color: var(--green);
+  transition: color 0.35s;
+}
+.cr [role="tab"]:hover {
+  background: #15392e;
+  border-color: var(--green);
+}
+.cr [role="tab"].on {
+  background: var(--ivory);
+  border-color: var(--ivory);
+  color: var(--ink);
+  box-shadow: 0 0 50px rgba(127, 211, 166, 0.5);
+}
+.cr [role="tab"].on b {
+  color: var(--green-deep);
+}
+.cr-ctl {
+  position: absolute;
+  z-index: 60;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+}
+.cr-ctl button {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--ivory);
+  background: rgba(6, 20, 15, 0.6);
+  border: 1px solid rgba(191, 227, 207, 0.3);
+  transition: background 0.3s, border-color 0.3s, transform 0.2s;
+}
+.cr-ctl button:hover {
+  background: #15392e;
+  border-color: var(--green);
+}
+.cr-ctl button:active {
+  transform: scale(0.94);
+}
+.cr-timer {
+  position: absolute;
+  inset: -1px;
+  transform: rotate(-90deg);
+}
+.cr-timer circle {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: crTimer linear forwards;
+}
+@keyframes crTimer {
+  to {
+    stroke-dashoffset: 0;
   }
+}
+.cr-card {
+  position: absolute;
+  z-index: 50;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  align-items: center;
+  pointer-events: none;
+}
+.cr-detail {
+  grid-area: 1 / 1;
+  text-align: center;
+}
+.cr-detail.sizer {
+  visibility: hidden;
+}
+.cr-years {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1;
+  color: var(--green);
+}
+.cr-detail h3 {
+  margin: 14px 0 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 46px;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.cr-org {
+  margin: 14px 0 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--mint);
+}
+.cr-text {
+  margin: 14px auto 0;
+  max-width: 460px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(246, 243, 236, 0.8);
+  text-wrap: balance;
+}
+.cr-detail ul {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.cr-detail li {
+  padding: 6px 13px;
+  border-radius: 99px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  background: rgba(127, 211, 166, 0.12);
+  border: 1px solid rgba(127, 211, 166, 0.28);
+}
+.cr.small {
+  height: auto;
+  border-radius: 0;
+}
+.cr.small [role="tab"] {
+  min-height: 46px;
+  min-width: 62px;
+  padding: 0 14px;
+  justify-content: center;
+}
+.cr-centre {
+  position: absolute;
+  transform: translate(-50%, -62%);
+  text-align: center;
+  pointer-events: none;
+}
+.cr-centre p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 23px;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.cr-centre span {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  color: var(--mint);
+}
+.cr.small .cr-ctl {
+  left: 0;
+  right: 0;
+  bottom: auto;
+  top: calc(80% - 23px);
+  transform: none;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+.cr.small .cr-card {
+  position: static;
+  transform: none;
+  align-items: start;
+  margin-top: 8px;
+}
+.cr.small .cr-detail h3 {
+  font-size: 32px;
+}
+.cr.small .cr-years {
+  font-size: 22px;
+}
+.cr.small .cr-text {
+  max-width: 520px;
+}
+@media (max-width: 1079px) {
   .ring-box {
     height: auto;
+  }
+}
+@media (max-width: 809px) {
+  .ring-sec {
+    padding: 0 20px 52px;
   }
 }
 .skills {
@@ -1887,55 +2118,4 @@
     padding-top: 24px;
     border-top: 1px solid rgba(14, 42, 34, 0.12);
   }
-}
-
-/* Career ring on phones: tappable role chips + card */
-.ring-mobile {
-  width: 100%;
-  border-radius: 22px;
-  overflow: hidden;
-  background: radial-gradient(ellipse at 50% 0%, #0f2e24 0%, #06140f 75%);
-  border: 1px solid rgba(191, 227, 207, 0.12);
-  color: var(--ivory);
-}
-.ring-chips {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 18px 16px 4px;
-  scrollbar-width: none;
-}
-.ring-chips::-webkit-scrollbar {
-  display: none;
-}
-.ring-chips button {
-  flex: none;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border-radius: 99px;
-  font-size: 13.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  color: var(--ivory);
-  background: rgba(6, 20, 15, 0.9);
-  border: 1px solid rgba(191, 227, 207, 0.24);
-}
-.ring-chips button span {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 400;
-  opacity: 0.7;
-}
-.ring-chips button.on {
-  background: var(--ivory);
-  color: var(--ink);
-  border-color: var(--ivory);
-  box-shadow: 0 0 30px rgba(127, 211, 166, 0.4);
-}
-.ring-card {
-  padding: 24px 18px 28px;
-  min-height: 330px;
 }
