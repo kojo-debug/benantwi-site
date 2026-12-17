@@ -1,19 +1,22 @@
 import * as React from "react"
 import { motion } from "framer-motion"
 import { SITE } from "../site"
-import { Arrow } from "./Layout"
 
 type V = { name: string; status: string; line: string }
 const US: V[] = [
     { name: "BA Bids", status: "In development", line: "Bid intelligence for contractors" },
     { name: "KepThat", status: "In development", line: "Receipt tracking for tax time" },
     { name: "BNI CAMs", status: "Property operations", line: "HOA common-area maintenance" },
+    { name: "Ramah AI RISE", status: "Training program", line: "AI training for professionals" },
 ]
 const GH: V[] = [
     { name: "GhanaAlert", status: "In development", line: "Emergency alerting for families" },
     { name: "Ayekoo", status: "In development", line: "Verified artisans marketplace" },
     { name: "PassMate", status: "In development", line: "AI exam prep for the BECE" },
 ]
+// Card height and gap on the map, shared with pages.css through --vb-card and --vb-gap.
+const CARD = 84
+const GAP = 10
 const ease = [0.22, 1, 0.36, 1] as const
 
 function Hub() {
@@ -21,18 +24,6 @@ function Hub() {
         <motion.a className="vb-hub" href={SITE.ramah} target="_blank" rel="noopener noreferrer" initial={{ opacity: 0, scale: 0.85 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.4, ease }}>
             <b>Ramah Solutions</b>
             <span>IT and AI services</span>
-        </motion.a>
-    )
-}
-
-function Rise() {
-    return (
-        <motion.a className="vb-rise" href={SITE.rise} target="_blank" rel="noopener noreferrer" initial={{ opacity: 0, y: -10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.75, ease }}>
-            <b>Ramah AI RISE</b>
-            <span>AI training for people who don’t code</span>
-            <em>
-                Join the waitlist <Arrow size={13} />
-            </em>
         </motion.a>
     )
 }
@@ -82,25 +73,24 @@ export default function VentureBridge() {
                 <Column list={US} label="Texas" sub="United States" stacked delay={0} />
                 <span className="vb-link" aria-hidden="true" />
                 <Hub />
-                <span className="vb-link short" aria-hidden="true" />
-                <Rise />
                 <span className="vb-link" aria-hidden="true" />
                 <Column list={GH} label="Ghana" sub="West Africa" stacked delay={0} />
             </div>
         )
 
-    const narrow = w < 960
-    const H = narrow ? 266 : 240
+    // Texas has one more venture than Ghana, so Ghana starts one card lower and both lists end on the same line.
+    const step = (US.length - GH.length) * (CARD + GAP)
+    const H = 208
     const tx = w * 0.26
     const gx = w * 0.74
-    const y = 178
-    const hy = 62
-    const ry = 130 // top of the AI RISE card, hung from the hub
-    const arc = "M" + tx + " " + y + "Q" + w / 2 + " " + (2 * hy - y) + " " + gx + " " + y
+    const y = 162
+    const gy = y + step
+    const hy = 64
+    const arc = "M" + tx + " " + y + "Q" + w / 2 + " " + (2 * hy - (y + gy) / 2) + " " + gx + " " + gy
     return (
-        <div ref={ref} className="vb">
+        <div ref={ref} className="vb" style={{ "--vb-card": CARD + "px", "--vb-gap": GAP + "px" } as React.CSSProperties}>
             <div className="vb-stage" style={{ height: H }}>
-                <svg width={w} height={H} aria-hidden="true">
+                <svg width={w} height={H + step} aria-hidden="true">
                     <defs>
                         <linearGradient id="vbg" x1="0" x2="1" y1="0" y2="0">
                             <stop offset="0" stopColor="#7FD3A6" stopOpacity=".8" />
@@ -123,12 +113,14 @@ export default function VentureBridge() {
                             </circle>
                         ))}
                     </g>
-                    <path d={"M" + w / 2 + " " + hy + "V" + ry} stroke="rgba(127,211,166,.75)" strokeWidth="1.8" />
-                    <path d={"M" + tx + " " + y + "V" + H + "M" + gx + " " + y + "V" + H} stroke="rgba(127,211,166,.5)" strokeDasharray="3 6" strokeWidth="1.5" />
-                    {[tx, gx].map((x) => (
+                    <path d={"M" + tx + " " + y + "V" + H + "M" + gx + " " + gy + "V" + (H + step)} stroke="rgba(127,211,166,.5)" strokeDasharray="3 6" strokeWidth="1.5" />
+                    {[
+                        [tx, y],
+                        [gx, gy],
+                    ].map(([x, cy]) => (
                         <g key={x}>
-                            <circle cx={x} cy={y} r="15" fill="rgba(127,211,166,.16)" />
-                            <circle cx={x} cy={y} r="7.5" fill="#7FD3A6" />
+                            <circle cx={x} cy={cy} r="15" fill="rgba(127,211,166,.16)" />
+                            <circle cx={x} cy={cy} r="7.5" fill="#7FD3A6" />
                         </g>
                     ))}
                 </svg>
@@ -136,15 +128,12 @@ export default function VentureBridge() {
                     <b>Texas</b>
                     <span>United States</span>
                 </p>
-                <p className="vb-place" style={{ left: gx + 26, top: y }}>
+                <p className="vb-place" style={{ left: gx + 26, top: gy }}>
                     <b>Ghana</b>
                     <span>West Africa</span>
                 </p>
                 <div className="vb-hub-pos" style={{ top: hy }}>
                     <Hub />
-                </div>
-                <div className={"vb-rise-pos" + (narrow ? " narrow" : "")} style={{ top: ry }}>
-                    <Rise />
                 </div>
             </div>
             <div className="vb-cols">

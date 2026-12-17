@@ -3,7 +3,6 @@ export const SITE = {
     email: "info@benantwi.com",
     linkedin: "https://www.linkedin.com/in/ben-antwi/",
     ramah: "https://www.ramahsolutions.com",
-    rise: "https://www.ramahsolutions.com/#ai-training",
 }
 
 // Builds an internal link that works whether the site lives at the domain root or in a sub-folder preview.

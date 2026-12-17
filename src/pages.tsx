@@ -428,12 +428,12 @@ export function Experience() {
 }
 
 /* ================= VENTURES ================= */
-const VENTURES: { tag: string; name: string; d: string; lead?: boolean; rise?: boolean; href?: string; cta?: string }[] = [
-    { tag: "Operating · U.S.", name: "Ramah Solutions", d: "IT and AI services for startups, small and mid-sized businesses and home health agencies.", lead: true, href: SITE.ramah, cta: "Visit ramahsolutions.com" },
-    { tag: "Waitlist open · U.S., online", name: "Ramah AI RISE", d: "Hands-on AI training for working professionals who don’t code. Learn to use AI with confidence and automate your own work.", rise: true, href: SITE.rise, cta: "Join the waitlist" },
+const VENTURES = [
+    { tag: "Operating · U.S.", name: "Ramah Solutions", d: "IT and AI services for startups, small and mid-sized businesses and home health agencies.", lead: true },
     { tag: "In development · Texas", name: "BA Bids", d: "Bid intelligence for Texas contractors, so they spend less time hunting for opportunities and more time winning them." },
     { tag: "In development · U.S.", name: "KepThat", d: "A receipt tracking app that keeps receipts organized for tax time, built for freelancers and 1099 contractors." },
     { tag: "Property operations · U.S.", name: "BNI CAMs", d: "Common-area maintenance for professionally managed HOA communities." },
+    { tag: "Training program · U.S.", name: "Ramah AI RISE", d: "Online AI training for working professionals who don’t code, so they can use AI with confidence at work." },
     { tag: "In development · Ghana", name: "GhanaAlert", d: "Emergency alerting for families and communities in Ghana." },
     { tag: "In development · Ghana", name: "Ayekoo", d: "A trusted marketplace for verified artisans in Ghana, from plumbers and electricians to phone repairers." },
     { tag: "In development · Ghana", name: "PassMate", d: "AI exam prep for Ghana’s BECE: practice questions with step-by-step help, built for parents and students." },
@@ -466,13 +466,13 @@ export function Ventures() {
                     </Reveal>
                     <div className="v-grid">
                         {VENTURES.map((v, i) => (
-                            <Reveal key={v.name} delay={(i % 2) * 0.08} className={"v-card" + (v.lead ? " lead" : v.rise ? " rise" : "")} as="article">
+                            <Reveal key={v.name} delay={(i % 2) * 0.08} className={"v-card" + (v.lead ? " lead" : "")} as="article">
                                 <span className="tag">{v.tag}</span>
                                 <h3>{v.name}</h3>
                                 <p>{v.d}</p>
-                                {v.href && (
-                                    <a className="visit" href={v.href} target="_blank" rel="noopener noreferrer">
-                                        {v.cta} <Arrow />
+                                {v.lead && (
+                                    <a className="visit" href={SITE.ramah} target="_blank" rel="noopener noreferrer">
+                                        Visit ramahsolutions.com <Arrow />
                                     </a>
                                 )}
                             </Reveal>
