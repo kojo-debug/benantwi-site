@@ -30,7 +30,7 @@ const STATS = [
     { n: 13, suffix: "", t: "Years in technology, from SQL Server engineering to global operations leadership" },
     { n: 153, suffix: "", t: "Countries in the network my team supports, 24 hours a day" },
     { n: 100, suffix: "+", t: "Offshore team members delivering through the managers I lead" },
-    { n: 6, suffix: "", t: "Ventures and products I’m building across the United States and Ghana" },
+    { n: 7, suffix: "", t: "Ventures and products I’m building across the United States and Ghana" },
 ]
 
 function CountUp({ to, suffix }: { to: number; suffix: string }) {
@@ -430,8 +430,9 @@ export function Experience() {
 /* ================= VENTURES ================= */
 const VENTURES = [
     { tag: "Operating · U.S.", name: "Ramah Solutions", d: "IT and AI services for startups, small and mid-sized businesses and home health agencies, plus the Ramah AI RISE training program for professionals who don’t code.", lead: true },
-    { tag: "In development · Texas", name: "TexBrief", d: "Bid intelligence for Texas contractors, so they spend less time hunting for opportunities and more time winning them." },
-    { tag: "Property operations", name: "BNI CAMs", d: "Common-area maintenance for professionally managed HOA communities." },
+    { tag: "In development · Texas", name: "BA Bids", d: "Bid intelligence for Texas contractors, so they spend less time hunting for opportunities and more time winning them." },
+    { tag: "In development · U.S.", name: "KepThat", d: "A receipt tracking app that keeps receipts organized for tax time, built for freelancers and 1099 contractors." },
+    { tag: "Property operations · U.S.", name: "BNI CAMs", d: "Common-area maintenance for professionally managed HOA communities." },
     { tag: "In development · Ghana", name: "GhanaAlert", d: "Emergency alerting for families and communities in Ghana." },
     { tag: "In development · Ghana", name: "Ayekoo", d: "A trusted marketplace for verified artisans in Ghana, from plumbers and electricians to phone repairers." },
     { tag: "In development · Ghana", name: "PassMate", d: "AI exam prep for Ghana’s BECE: practice questions with step-by-step help, built for parents and students." },
@@ -440,7 +441,7 @@ export function Ventures() {
     return (
         <Page current="/ventures/">
             <PageHero title="Founder & CEO, and a builder of focused ventures." lede="Operating businesses and products in development across the United States and Ghana." />
-            <section className="section dark">
+            <section className="section dark ab-tight">
                 <div className="wrap">
                     <Reveal className="sec-head">
                         <div>
@@ -454,7 +455,7 @@ export function Ventures() {
                     </Reveal>
                 </div>
             </section>
-            <section className="section" style={{ background: "var(--ink)", color: "var(--ivory)" }}>
+            <section className="section ab-tight" style={{ background: "var(--ink)", color: "var(--ivory)" }}>
                 <div className="wrap">
                     <Reveal className="sec-head">
                         <div>
@@ -464,10 +465,8 @@ export function Ventures() {
                     </Reveal>
                     <div className="v-grid">
                         {VENTURES.map((v, i) => (
-                            <Reveal key={v.name} delay={(i % 3) * 0.08} className={"v-card" + (v.lead ? " lead" : "")} as="article">
-                                <span className="tag">
-                                    <i /> {v.tag}
-                                </span>
+                            <Reveal key={v.name} delay={(i % 2) * 0.08} className={"v-card" + (v.lead ? " lead" : "")} as="article">
+                                <span className="tag">{v.tag}</span>
                                 <h3>{v.name}</h3>
                                 <p>{v.d}</p>
                                 {v.lead && (
