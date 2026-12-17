@@ -2,6 +2,7 @@ import * as React from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Page, PageHero, Reveal, PAGES, Arrow, ArrowRight, LinkedIn, useInView } from "./components/Layout"
 import GlowPortrait from "./components/GlowPortrait"
+import CareerRing from "./components/CareerRing"
 import Casebook from "./components/Casebook"
 import VentureBridge from "./components/VentureBridge"
 import SkillsMatrix from "./components/SkillsMatrix"
@@ -399,30 +400,14 @@ export function Impact() {
 }
 
 /* ================= EXPERIENCE ================= */
-const CAREER = [
-    { years: "Current", title: "Founder & CEO", org: "Ramah Solutions LLC", text: "Founded and leads an IT and AI company for startups, small businesses and home health agencies, including the Ramah AI RISE training program." },
-    { years: "2021 to present", title: "Senior IT Operations Manager (Global)", org: "Benchmark IT Services (Consultant)", text: "Leads 24/7 application and infrastructure operations for a global professional services firm’s 153-country network: global teams, major incidents, disaster recovery, change and release, and SOC 2 and IPCR audits." },
-    { years: "2020 to 2021", title: "Senior Systems Administrator", org: "SL Green Realty Corp, New York", text: "Owned system, application and Azure SQL operations, including data masking and encryption, pre-release testing and the content management workflow." },
-    { years: "2017 to 2019", title: "Senior SQL Server Database Engineer", org: "UPS IT World Headquarters, Mahwah, NJ", text: "On-call production DBA for 300+ SQL Server databases on premises and in AWS, in a SOX-governed environment." },
-    { years: "2013 to 2015", title: "Database Administrator / Project Analyst", org: "MR-Tiimi Oy, Helsinki", text: "Provided 24/7 SQL Server support and helped deliver the STGWifi rollout, from requirements through user acceptance testing." },
-]
 export function Experience() {
     return (
         <Page current="/experience/">
             <PageHero title="Thirteen years, one through-line: reliability." lede="From database engineering to global operations leadership and founding Ramah Solutions." />
-            <section className="section dark career-sec" aria-label="Career history">
-                <ol className="wrap career">
-                    {CAREER.map((c) => (
-                        <Reveal as="li" key={c.title + c.org}>
-                            <span className="yrs">{c.years}</span>
-                            <div>
-                                <h2>{c.title}</h2>
-                                <p className="org">{c.org}</p>
-                            </div>
-                            <p className="body">{c.text}</p>
-                        </Reveal>
-                    ))}
-                </ol>
+            <section className="dark ring-sec" style={{ background: "var(--ink-deep)" }} aria-label="Career timeline">
+                <div className="wrap ring-box">
+                    <CareerRing />
+                </div>
             </section>
             <section className="section sand">
                 <div className="wrap">
