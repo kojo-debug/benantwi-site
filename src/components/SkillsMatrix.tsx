@@ -1,10 +1,10 @@
 import * as React from "react"
 
 const G = [
-    { n: "01", title: "Operations leadership", line: "Running global, 24/7 service delivery", items: ["IT Operations Leadership", "Global Team Leadership", "ITSM & SLA Governance", "Change & Release Management", "Vendor Escalation"] },
-    { n: "02", title: "Incident & resilience", line: "Keeping critical systems up, and bringing them back fast", items: ["Major Incident Management", "Problem Management", "Disaster Recovery", "Business Continuity"] },
-    { n: "03", title: "AI & automation", line: "Practical AI that removes repetitive work", items: ["AI Agent Development", "AI in IT Operations", "PowerShell Automation", "AI Training (Ramah AI RISE)"] },
-    { n: "04", title: "Platforms & governance", line: "The foundations everything runs on", items: ["Microsoft Azure", "SQL Server 2005–2019", "SOC 2 & IPCR Audit Readiness", "SOX Controls"] },
+    { title: "IT operations leadership", line: "Running global, 24/7 service delivery", items: ["Global Team Leadership", "ITSM & SLA Governance", "Change & Release Management", "Vendor Escalation"] },
+    { title: "Incidents and recovery", line: "Keeping critical systems up, and bringing them back fast", items: ["Major Incident Management", "Problem Management", "Disaster Recovery", "Business Continuity"] },
+    { title: "AI and automation", line: "Agents and scripts that take over repetitive work", items: ["AI Agent Development", "AI in IT Operations", "PowerShell Automation", "AI Training (Ramah AI RISE)"] },
+    { title: "Platforms and governance", line: "Cloud, databases and audit controls", items: ["Microsoft Azure", "SQL Server 2005–2019", "SOC 2 & IPCR Audit Readiness", "SOX Controls"] },
 ]
 const CERT = [
     { y: "2025", t: "Project Management Professional (PMP)", o: "Project Management Institute" },
@@ -38,11 +38,8 @@ export default function SkillsMatrix() {
         <div className="skills">
             <div className="skills-grid">
                 {G.map((g) => (
-                    <article key={g.n} className="skill-card">
-                        <div className="skill-head">
-                            <h3 className="h3">{g.title}</h3>
-                            <span className="skill-n">{g.n}</span>
-                        </div>
+                    <article key={g.title} className="skill-card">
+                        <h3 className="h3">{g.title}</h3>
                         <p className="skill-line">{g.line}</p>
                         <ul className="chips">
                             {g.items.map((s) => (

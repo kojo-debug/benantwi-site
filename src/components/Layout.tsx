@@ -2,13 +2,13 @@ import * as React from "react"
 import { SITE, url } from "../site"
 
 export const PAGES = [
-    { path: "/expertise/", label: "Expertise", blurb: "Six disciplines, one goal" },
-    { path: "/ai-lab/", label: "AI Lab", blurb: "Where operations meet AI" },
-    { path: "/impact/", label: "Impact", blurb: "Results that stuck" },
-    { path: "/experience/", label: "Experience", blurb: "Thirteen years of reliability" },
-    { path: "/ventures/", label: "Ventures", blurb: "Ramah Solutions and beyond" },
-    { path: "/ministry/", label: "Ministry", blurb: "Faith, service and preaching" },
-    { path: "/about/", label: "About", blurb: "The operator behind the systems" },
+    { path: "/expertise/", label: "Expertise", blurb: "Six areas of work, with examples" },
+    { path: "/ai-lab/", label: "AI Lab", blurb: "How I use AI agents in operations" },
+    { path: "/impact/", label: "Impact", blurb: "Four case files from my work" },
+    { path: "/experience/", label: "Experience", blurb: "Roles, skills and certifications" },
+    { path: "/ventures/", label: "Ventures", blurb: "Businesses and apps in the U.S. and Ghana" },
+    { path: "/ministry/", label: "Ministry", blurb: "Pastoring, preaching and rural outreach" },
+    { path: "/about/", label: "About", blurb: "How I work and what I’ve studied" },
 ]
 
 export const Arrow = ({ size = 15 }: { size?: number }) => (
@@ -160,7 +160,7 @@ export function NextPage({ current }: { current: string }) {
         <section className="next">
             <a className="next-inner" href={href}>
                 <div>
-                    <p className="eyebrow">{next ? "Next" : "That’s the tour"}</p>
+                    <p className="next-label">{next ? "Next page" : "That’s the last page"}</p>
                     <span className="next-title">{next ? next.label : "Back to home"}</span>
                 </div>
                 <span className="round">
@@ -177,9 +177,9 @@ export function Contact() {
             <div className="wrap">
                 <div className="contact-row">
                     <Reveal>
-                        <h2 className="h2">Let’s work together.</h2>
+                        <h2 className="h2">Get in touch.</h2>
                         <p className="body" style={{ color: "var(--muted-light)", marginTop: 14, maxWidth: 520 }}>
-                            Open to conversations about IT operations leadership, incident management and practical AI.
+                            I’m open to conversations about IT operations leadership, incident management and AI.
                         </p>
                     </Reveal>
                     <Reveal delay={0.1} className="actions">

@@ -85,7 +85,11 @@ button {
 }
 
 .section {
-  padding: 96px 40px;
+  padding: 72px 40px;
+}
+/* a dark title and a dark section read as one block, so they share one gap */
+.hero + .section.dark {
+  padding-top: 16px;
 }
 .section.dark {
   background: var(--ink-deep);
@@ -99,18 +103,11 @@ button {
 }
 
 /* Type */
-.eyebrow {
-  font-family: var(--sans);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--green-deep);
+.next-label {
   margin: 0;
-}
-.dark .eyebrow,
-.eyebrow.light {
-  color: var(--mint);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--green-deep);
 }
 .h-display {
   font-family: var(--serif);
@@ -127,6 +124,7 @@ button {
   line-height: 1.04;
   letter-spacing: -0.01em;
   margin: 0;
+  text-wrap: balance;
 }
 .h3 {
   font-family: var(--serif);
@@ -327,11 +325,14 @@ button {
   overflow: hidden;
   background: var(--ink-deep);
   color: var(--ivory);
-  padding: 144px 40px 88px;
+  padding: 128px 40px 56px;
 }
 .hero-bg {
   position: absolute;
   inset: 0;
+  /* fade the glow out so it never ends in a hard line */
+  -webkit-mask-image: linear-gradient(#000 45%, transparent);
+  mask-image: linear-gradient(#000 45%, transparent);
   pointer-events: none;
   overflow: hidden;
 }
@@ -429,7 +430,7 @@ button {
   max-width: 860px;
 }
 .hero .lede {
-  margin-top: 24px;
+  margin-top: 20px;
   max-width: 560px;
   font-size: 18px;
   color: var(--muted-light);
@@ -437,10 +438,10 @@ button {
 
 @media (max-width: 809px) {
   .section {
-    padding: 64px 20px;
+    padding: 52px 20px;
   }
   .hero {
-    padding: 112px 20px 56px;
+    padding: 100px 20px 40px;
   }
   .h-display {
     font-size: clamp(40px, 11vw, 52px);
@@ -462,7 +463,7 @@ button {
   max-width: var(--max);
   margin: 0 auto;
   border-top: 1px solid rgba(14, 42, 34, 0.12);
-  padding: 56px 0;
+  padding: 36px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -473,9 +474,9 @@ button {
 .next-title {
   font-family: var(--serif);
   font-style: italic;
-  font-size: clamp(48px, 7vw, 76px);
+  font-size: clamp(44px, 5.4vw, 60px);
   line-height: 1;
-  margin-top: 10px;
+  margin-top: 6px;
   display: block;
   transition: transform 0.5s var(--ease);
 }
@@ -483,8 +484,8 @@ button {
   transform: translateX(10px);
 }
 .round {
-  width: 88px;
-  height: 88px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
   background: var(--ink);
   color: var(--ivory);
@@ -511,7 +512,7 @@ button {
 .contact {
   background: var(--ink);
   color: var(--ivory);
-  padding: 80px 40px 32px;
+  padding: 60px 40px 28px;
 }
 .contact-row {
   display: flex;
@@ -526,15 +527,23 @@ button {
   flex-wrap: wrap;
 }
 .contact .legal {
-  margin-top: 56px;
-  padding-top: 24px;
+  margin-top: 40px;
+  padding-top: 22px;
   border-top: 1px solid rgba(191, 227, 207, 0.12);
   font-size: 13px;
   color: rgba(246, 243, 236, 0.6);
 }
 @media (max-width: 809px) {
   .contact {
-    padding: 64px 20px 28px;
+    padding: 48px 20px 24px;
+  }
+  .contact .actions {
+    width: 100%;
+  }
+  .contact .actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding-inline: 16px;
   }
 }
 

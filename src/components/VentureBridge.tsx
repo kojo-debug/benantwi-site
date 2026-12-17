@@ -4,7 +4,7 @@ import { SITE } from "../site"
 
 type V = { name: string; status: string; line: string }
 const US: V[] = [
-    { name: "BA Bids", status: "In development", line: "Bid intelligence for contractors" },
+    { name: "BA Bids", status: "In development", line: "Bid briefings for Texas contractors" },
     { name: "KepThat", status: "In development", line: "Receipt tracking for tax time" },
     { name: "BNI CAMs", status: "Property operations", line: "HOA common-area maintenance" },
     { name: "Ramah AI RISE", status: "Training program", line: "AI training for professionals" },
@@ -80,12 +80,12 @@ export default function VentureBridge() {
 
     // Texas has one more venture than Ghana, so Ghana starts one card lower and both lists end on the same line.
     const step = (US.length - GH.length) * (CARD + GAP)
-    const H = 208
+    const H = 146
     const tx = w * 0.26
     const gx = w * 0.74
-    const y = 162
+    const y = 100
     const gy = y + step
-    const hy = 64
+    const hy = 60
     const arc = "M" + tx + " " + y + "Q" + w / 2 + " " + (2 * hy - (y + gy) / 2) + " " + gx + " " + gy
     return (
         <div ref={ref} className="vb" style={{ "--vb-card": CARD + "px", "--vb-gap": GAP + "px" } as React.CSSProperties}>

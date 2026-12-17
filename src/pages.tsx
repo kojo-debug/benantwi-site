@@ -12,23 +12,11 @@ import OutreachField from "./components/OutreachField"
 import LayerStack from "./components/LayerStack"
 import { SITE, url } from "./site"
 
-const Sparkle = () => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
-        <path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7L19 16z" stroke="currentColor" strokeWidth="1.1" strokeLinejoin="round" />
-    </svg>
-)
-const Check = () => (
-    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <path d="M3 8.5l3 3 7-7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-)
-
 /* ================= HOME ================= */
-const TICKER = ["IT Operations", "Incident Command", "Disaster Recovery", "AI Agents", "SOC 2 · SOX", "Microsoft Azure", "Workflow Automation", "SQL Server", "Program Management", "Venture Building"]
+const TICKER = ["IT Operations", "Incident Command", "Disaster Recovery", "AI Agents", "SOC 2 and SOX", "Microsoft Azure", "Workflow Automation", "SQL Server", "Program Management", "Venture Building"]
 const STATS = [
     { n: 13, suffix: "", t: "Years in technology, from SQL Server engineering to global operations leadership" },
-    { n: 153, suffix: "", t: "Countries in the network my team supports, 24 hours a day" },
+    { n: 153, suffix: "", t: "Countries in the network my team supports around the clock" },
     { n: 100, suffix: "+", t: "Offshore team members delivering through the managers I lead" },
     { n: 8, suffix: "", t: "Ventures and products I’m building across the United States and Ghana" },
 ]
@@ -72,11 +60,6 @@ export function Home() {
                 <div className="wrap">
                     <div>
                         <Reveal>
-                            <span className="pill">
-                                <i /> IT Operations · Incident Management · AI · PMP
-                            </span>
-                        </Reveal>
-                        <Reveal delay={0.08}>
                             <h1 className="h-display">
                                 Operations leader.
                                 <br />
@@ -87,7 +70,7 @@ export function Home() {
                         </Reveal>
                         <Reveal delay={0.16}>
                             <p className="body lede">
-                                For 13 years I’ve kept business-critical technology running: leading global, 24/7 operations for a 153-country network, taking command when major incidents hit, and owning disaster recovery and audit readiness. I also turn messy business problems into practical AI products and automated workflows, as Founder and CEO of Ramah Solutions.
+                                For 13 years I’ve kept business-critical technology running. I lead 24/7 operations for a 153-country network, take command when major incidents hit, and own disaster recovery and audit readiness. I’m PMP certified, and as founder and CEO of Ramah Solutions I build AI products and automated workflows.
                             </p>
                         </Reveal>
                         <Reveal delay={0.24} className="ctas">
@@ -109,7 +92,7 @@ export function Home() {
                     {items.map((t, i) => (
                         <span className="ticker-item" key={i}>
                             {i % 2 ? <em>{t}</em> : t}
-                            <Sparkle />
+                            <i aria-hidden="true" />
                         </span>
                     ))}
                 </div>
@@ -129,8 +112,7 @@ export function Home() {
             <section className="explore">
                 <div className="wrap">
                     <Reveal>
-                        <p className="eyebrow">Explore</p>
-                        <h2 className="h2">Seven ways to get to know me.</h2>
+                        <h2 className="h2">What you’ll find here.</h2>
                     </Reveal>
                     <nav className="index" aria-label="Site sections">
                         {PAGES.map((p, i) => (
@@ -155,7 +137,7 @@ export function Home() {
 const PRINCIPLES = [
     { t: "Start with the real problem.", d: "Find where the work breaks down before choosing a tool." },
     { t: "Prototype before overbuilding.", d: "Get a working version up, then decide what deserves a full build." },
-    { t: "Keep humans accountable.", d: "Agents watch, correlate and draft. People decide." },
+    { t: "Keep humans accountable.", d: "An AI agent can draft the fix. A person approves it." },
     { t: "Build for trust.", d: "Recovery plans get tested, and every control has its evidence." },
     { t: "Give every venture its own focus.", d: "Each one gets its own customer and its own measures of success." },
 ]
@@ -174,7 +156,7 @@ export function About() {
                         <Reveal>
                             <h2 className="h2">I see the whole operation, then redesign how the work gets done.</h2>
                             <p className="body">Whether I’m restoring a critical system in the middle of the night or designing a new product, I start by looking at all of it: the customer, the workflow, the people responsible, the money, the risks and the points where time is lost.</p>
-                            <p className="body">Then I use the right mix of process, automation and AI to make the work simpler, faster and more trustworthy.</p>
+                            <p className="body">Then I decide what needs a better process, what to automate and where AI can help.</p>
                         </Reveal>
                         <Reveal delay={0.1}>
                             <ul className="ab-rules" aria-label="How I work">
@@ -232,7 +214,7 @@ const XP = [
         id: "operations",
         tag: "Running global, 24/7 service delivery",
         t: "IT operations leadership",
-        lead: "I lead global, 24/7 application and infrastructure operations: service delivery, SLA and KPI reporting, change and release readiness, and the teams that make it all work.",
+        lead: "I lead global, 24/7 application and infrastructure operations: service delivery, SLA and KPI reporting, change and release readiness, and the teams behind it.",
         proof: ["24/7 operations for a 153-country network", "100+ offshore team members delivering through the managers I lead", "SLA and KPI reporting to business and IT leadership"],
         link: { href: "/experience/", label: "See the roles behind it" },
     },
@@ -246,25 +228,25 @@ const XP = [
     },
     {
         id: "resilience",
-        tag: "Recovery that works, controls that hold",
+        tag: "Recovery plans, tests and audit evidence",
         t: "Disaster recovery and audit readiness",
-        lead: "I design and test recovery strategies that actually work, and keep applications audit-ready under SOC 2, IPCR and SOX, with every control evidenced.",
+        lead: "I design and test disaster recovery, and keep applications audit-ready under SOC 2, IPCR and SOX, with evidence for every control.",
         proof: ["Rebuilt a failing, person-dependent DR process, proven by a successful DR test", "Six recovery environments retired", "Owns SOC 2 and IPCR audit readiness; SOX-governed production experience"],
         link: { href: "/impact/", label: "Read the case files" },
     },
     {
         id: "ai",
-        tag: "Practical AI, with people in charge",
+        tag: "AI agents and automated workflows",
         t: "AI products and automation",
-        lead: "I build focused AI prototypes and automated workflows that cut repetitive work and help teams respond faster, while keeping people in control of key decisions.",
-        proof: ["Led the team project that brought AI agents into daily IT operations", "Builds the agents hands-on, with humans approving key actions", "Founder of Ramah AI RISE, AI training for professionals who don’t code"],
+        lead: "I build AI prototypes and automated workflows that cut repetitive work and help teams respond faster. People approve the key actions.",
+        proof: ["Led the team project that brought AI agents into daily IT operations", "Builds the agents hands-on", "Founder of Ramah AI RISE, AI training for professionals who don’t code"],
         link: { href: "/ai-lab/", label: "Visit the AI Lab" },
     },
     {
         id: "delivery",
-        tag: "Complex work, kept on track",
+        tag: "People, vendors and deadlines",
         t: "Project and program management",
-        lead: "As a PMP, I coordinate people, vendors, timelines and moving parts so complex work stays organized and accountable.",
+        lead: "As a PMP, I coordinate the people, vendors and timelines on complex projects, so everyone knows who owns what and when it’s due.",
         proof: ["Project Management Professional (PMP), 2025", "Professional Scrum Master I (PSM I), 2018", "Delivered the STGWifi rollout from requirements through user acceptance testing"],
         link: { href: "/experience/", label: "See certifications" },
     },
@@ -273,73 +255,58 @@ const XP = [
         tag: "From early idea to launch",
         t: "Venture building",
         lead: "I take new products and services from early idea through validation, positioning, prototype and launch planning.",
-        proof: ["Founder and CEO of Ramah Solutions", "Six ventures and products across the United States and Ghana", "From bid intelligence for Texas contractors to exam prep for students in Ghana"],
+        proof: ["Founder and CEO of Ramah Solutions", "Eight ventures and products across the United States and Ghana", "From bid briefings for Texas contractors to exam prep for students in Ghana"],
         link: { href: "/ventures/", label: "Explore the ventures" },
     },
 ]
 export function Expertise() {
-    const [open, setOpen] = React.useState<number | null>(null)
+    const [open, setOpen] = React.useState(0)
     const track = React.useRef<HTMLDivElement>(null)
     const panel = React.useRef<HTMLDivElement>(null)
     const choose = (i: number) => {
         setOpen(i)
         setTimeout(() => panel.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 250)
     }
-    const x = open === null ? null : XP[open]
+    const x = XP[open]
     return (
         <Page current="/expertise/">
-            <PageHero title="What I bring to every engagement." lede="Six disciplines, one goal: technology that people and businesses can rely on." />
-            <section className="section ivory">
+            <PageHero title="What I do." lede="Six areas of work, from running global IT operations to launching new products. Choose one to see examples." />
+            <section className="section ivory" aria-label="Areas of work">
                 <div className="wrap">
-                    <Reveal className="sec-head">
-                        <div>
-                            <p className="eyebrow">Six disciplines</p>
-                            <h2 className="h2">Choose a discipline to open it.</h2>
-                        </div>
-                    </Reveal>
                     <div className="car" ref={track} role="list">
                         {XP.map((d, i) => (
-                            <button key={d.id} role="listitem" className={"car-card" + (open === i ? " on" : "")} onClick={() => choose(i)} aria-expanded={open === i} aria-controls="xp-panel">
-                                <span className="car-n">{String(i + 1).padStart(2, "0")}</span>
+                            <button key={d.id} role="listitem" className={"car-card" + (open === i ? " on" : "")} onClick={() => choose(i)} aria-pressed={open === i} aria-controls="xp-panel">
                                 <span className="car-title">{d.t}</span>
                                 <span className="car-tag">{d.tag}</span>
                                 <span className="car-open">
-                                    {open === i ? "Opened" : "Open"} <Arrow />
+                                    {open === i ? "Shown below" : "See examples"}
                                 </span>
                             </button>
                         ))}
                     </div>
                     <div ref={panel} id="xp-panel" className="xp-panel-wrap" aria-live="polite">
                         <AnimatePresence mode="wait">
-                            {x ? (
                                 <motion.div key={x.id} className="xp-panel" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
                                     <div className="xp-panel-main">
-                                        <span className="xp-panel-n">{String((open as number) + 1).padStart(2, "0")} / 06</span>
-                                        <h3>{x.t}</h3>
+                                        <h2>{x.t}</h2>
                                         <p>{x.lead}</p>
                                         <a className="ex-link" href={url(x.link.href)}>
                                             {x.link.label} <Arrow />
                                         </a>
                                     </div>
                                     <div className="xp-panel-proof">
-                                        <span className="ex-proof-label">In practice</span>
+                                        <h3>In practice</h3>
                                         <ul>
                                             {x.proof.map((p) => (
                                                 <li key={p}>{p}</li>
                                             ))}
                                         </ul>
                                         <div className="xp-panel-nav">
-                                            <button onClick={() => choose(((open as number) + 5) % 6)}>← Previous</button>
-                                            <button onClick={() => choose(((open as number) + 1) % 6)}>Next →</button>
-                                            <button className="close" onClick={() => setOpen(null)} aria-label="Close">Close ✕</button>
+                                            <button onClick={() => choose((open + 5) % 6)}>Previous</button>
+                                            <button onClick={() => choose((open + 1) % 6)}>Next</button>
                                         </div>
                                     </div>
                                 </motion.div>
-                            ) : (
-                                <motion.p key="hint" className="xp-hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                                    Tap any card above to see what it looks like in practice.
-                                </motion.p>
-                            )}
                         </AnimatePresence>
                     </div>
                 </div>
@@ -352,20 +319,12 @@ export function Expertise() {
 export function AILab() {
     return (
         <Page current="/ai-lab/">
-            <PageHero title="Where operations meet AI." lede="How I put AI agents to work on real operational problems, with people still in charge." />
+            <PageHero title="How I use AI in operations." lede="I put AI agents to work on real operational problems. A person still approves every key action." />
             <section className="section dark lab">
                 <div className="wrap lab-grid">
                     <Reveal>
-                        <p className="eyebrow">AI in practice</p>
-                        <h2 className="h2">Agents watch. People decide.</h2>
-                        <p className="body">I bring AI into the work I know best: keeping critical systems up. Agents watch, correlate and draft; people decide. The result is faster response with clear human accountability.</p>
-                        <ul className="checks">
-                            {["Agent-assisted triage", "Automated runbooks", "Human in the loop", "Audit-ready by design"].map((c) => (
-                                <li key={c}>
-                                    <Check /> {c}
-                                </li>
-                            ))}
-                        </ul>
+                        <h2 className="h2">What happens when an alert fires at 2 a.m.</h2>
+                        <p className="body">The agent watches the systems, connects the related signals and drafts a fix. The incident commander reads the draft and decides. In this example, a payment service is back in three minutes.</p>
                     </Reveal>
                     <Reveal delay={0.12}>
                         <OpsTerminal />
@@ -380,17 +339,10 @@ export function AILab() {
 export function Impact() {
     return (
         <Page current="/impact/">
-            <PageHero title="Problems solved. Results that stuck." lede="Selected outcomes from global, 24/7 operations." />
+            <PageHero title="Four problems, and what changed." lede="Work from global, 24/7 operations. Each case shows where things stood, what I did and what happened after." />
             <section className="section dark impact-sec">
                 <div className="wrap">
-                    <Reveal className="sec-head">
-                        <div>
-                            <p className="eyebrow">Case files</p>
-                            <h2 className="h2">Four results, one page at a time.</h2>
-                        </div>
-                        <p className="body">Each case shows where things stood, what I changed and what it led to. Turn the page to read the next one.</p>
-                    </Reveal>
-                    <Reveal delay={0.1}>
+                    <Reveal>
                         <Casebook />
                     </Reveal>
                 </div>
@@ -403,7 +355,7 @@ export function Impact() {
 export function Experience() {
     return (
         <Page current="/experience/">
-            <PageHero title="Thirteen years, one through-line: reliability." lede="From database engineering to global operations leadership and founding Ramah Solutions." />
+            <PageHero title="Thirteen years in technology." lede="I started as a SQL Server database engineer in Helsinki. Today I lead global IT operations and run Ramah Solutions." />
             <section className="dark ring-sec" style={{ background: "var(--ink-deep)" }} aria-label="Career timeline">
                 <div className="wrap ring-box">
                     <CareerRing />
@@ -412,11 +364,7 @@ export function Experience() {
             <section className="section sand">
                 <div className="wrap">
                     <Reveal className="sec-head">
-                        <div>
-                            <p className="eyebrow">Expertise</p>
-                            <h2 className="h2">Skills & certifications.</h2>
-                        </div>
-                        <p className="body">Four disciplines, fifteen-plus skills, backed by PMP and a graduate education in cloud and technology management.</p>
+                        <h2 className="h2">Skills and certifications.</h2>
                     </Reveal>
                     <Reveal delay={0.08}>
                         <SkillsMatrix />
@@ -428,28 +376,26 @@ export function Experience() {
 }
 
 /* ================= VENTURES ================= */
-const VENTURES: { tag: string; name: string; d: string; lead?: boolean; href?: string; cta?: string }[] = [
-    { tag: "Operating · U.S.", name: "Ramah Solutions", d: "IT and AI services for startups, small and mid-sized businesses and home health agencies.", lead: true, href: SITE.ramah, cta: "Visit ramahsolutions.com" },
-    { tag: "In development · Texas", name: "BA Bids", d: "Bid intelligence for Texas contractors, so they spend less time hunting for opportunities and more time winning them." },
-    { tag: "In development · U.S.", name: "KepThat", d: "A receipt tracking app that keeps receipts organized for tax time, built for freelancers and 1099 contractors." },
-    { tag: "Property operations · U.S.", name: "BNI CAMs", d: "Common-area maintenance for professionally managed HOA communities." },
-    { tag: "Training program · U.S.", name: "Ramah AI RISE", d: "Online AI training for working professionals who don’t code, so they can use AI with confidence at work.", href: SITE.rise, cta: "Join the waitlist" },
-    { tag: "In development · Ghana", name: "GhanaAlert", d: "Emergency alerting for families and communities in Ghana." },
-    { tag: "In development · Ghana", name: "Ayekoo", d: "A trusted marketplace for verified artisans in Ghana, from plumbers and electricians to phone repairers." },
-    { tag: "In development · Ghana", name: "PassMate", d: "AI exam prep for Ghana’s BECE: practice questions with step-by-step help, built for parents and students." },
+const VENTURES: { status: string; place: string; name: string; d: string; lead?: boolean; href?: string; cta?: string }[] = [
+    { status: "Operating", place: "U.S.", name: "Ramah Solutions", d: "IT and AI services for startups, small businesses and home health agencies across the U.S.", lead: true, href: SITE.ramah, cta: "Visit ramahsolutions.com" },
+    { status: "In development", place: "Texas", name: "BA Bids", d: "Government bid briefings for Texas contractors, so they can see which jobs are open and decide what to bid on." },
+    { status: "In development", place: "U.S.", name: "KepThat", d: "A receipt tracking app that keeps receipts organized for tax time, for freelancers and 1099 contractors." },
+    { status: "Property operations", place: "U.S.", name: "BNI CAMs", d: "Common-area maintenance for professionally managed HOA communities." },
+    { status: "Training program", place: "U.S.", name: "Ramah AI RISE", d: "Online AI training for working professionals who don’t code, so they can use AI with confidence at work.", href: SITE.rise, cta: "Join the waitlist" },
+    { status: "In development", place: "Ghana", name: "GhanaAlert", d: "Emergency alerting for families and communities in Ghana." },
+    { status: "In development", place: "Ghana", name: "Ayekoo", d: "A marketplace for verified artisans in Ghana, from plumbers and electricians to phone repairers." },
+    { status: "In development", place: "Ghana", name: "PassMate", d: "AI exam prep for Ghana’s BECE: practice questions with step-by-step help, for parents and students." },
 ]
+const SERVICES = ["IT support", "Software and web development", "AI consulting", "Project management", "AI training", "ERP solutions"]
 export function Ventures() {
     return (
         <Page current="/ventures/">
-            <PageHero title="Founder & CEO, and a builder of focused ventures." lede="Operating businesses and products in development across the United States and Ghana." />
+            <PageHero title="The ventures I’m building." lede="I’m the founder and CEO of Ramah Solutions. These are the businesses and products I’m building in the United States and Ghana." />
             <section className="section dark ab-tight">
                 <div className="wrap">
                     <Reveal className="sec-head">
-                        <div>
-                            <p className="eyebrow">Texas to Ghana</p>
-                            <h2 className="h2">Two markets. One playbook.</h2>
-                        </div>
-                        <p className="body">Ramah Solutions is the bridge. Every venture starts the same way on both sides of the Atlantic: find where real work breaks down, then build something simpler, faster and more trustworthy.</p>
+                        <h2 className="h2">Four in the U.S., three in Ghana.</h2>
+                        <p className="body">The U.S. ventures serve contractors, freelancers, HOA communities and working professionals. The Ghana ventures serve families, people hiring an artisan and students preparing for the BECE.</p>
                     </Reveal>
                     <Reveal delay={0.1}>
                         <VentureBridge />
@@ -459,22 +405,30 @@ export function Ventures() {
             <section className="section ab-tight" style={{ background: "var(--ink)", color: "var(--ivory)" }}>
                 <div className="wrap">
                     <Reveal className="sec-head">
-                        <div>
-                            <p className="eyebrow light">The portfolio</p>
-                            <h2 className="h2">What each venture does.</h2>
-                        </div>
+                        <h2 className="h2">What each venture does.</h2>
                     </Reveal>
                     <div className="v-grid">
                         {VENTURES.map((v, i) => (
                             <Reveal key={v.name} delay={(i % 2) * 0.08} className={"v-card" + (v.lead ? " lead" : "")} as="article">
-                                <span className="tag">{v.tag}</span>
                                 <h3>{v.name}</h3>
                                 <p>{v.d}</p>
-                                {v.href && (
-                                    <a className="visit" href={v.href} target="_blank" rel="noopener noreferrer">
-                                        {v.cta} <Arrow />
-                                    </a>
+                                {v.lead && (
+                                    <ul className="v-services" aria-label="Services">
+                                        {SERVICES.map((x) => (
+                                            <li key={x}>{x}</li>
+                                        ))}
+                                    </ul>
                                 )}
+                                <div className="v-foot">
+                                    <span>{v.status}</span>
+                                    {v.href ? (
+                                        <a className="visit" href={v.href} target="_blank" rel="noopener noreferrer">
+                                            {v.cta} <Arrow />
+                                        </a>
+                                    ) : (
+                                        <span>{v.place}</span>
+                                    )}
+                                </div>
                             </Reveal>
                         ))}
                     </div>
@@ -493,16 +447,6 @@ const JOURNEY = [
     { place: "United States", years: "2019 – 2021", t: "Head Pastor", o: "Power Chapel Worldwide, New York branch, which I started as a virtual church" },
 ]
 const PREACHED = ["Ghana", "Russia", "Ukraine", "Austria", "Germany", "United States"]
-const Church = () => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M12 2v4M10 4h4M5 21V11l7-5 7 5v10M9 21v-5h6v5M3 21h18" />
-    </svg>
-)
-const Health = () => (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z" />
-    </svg>
-)
 export function Ministry() {
     return (
         <Page current="/ministry/">
@@ -511,8 +455,7 @@ export function Ministry() {
             <section className="section sand">
                 <div className="wrap min-intro">
                     <Reveal>
-                        <p className="eyebrow">Ordained minister</p>
-                        <h2 className="h2">A calling that has crossed continents.</h2>
+                        <h2 className="h2">Ministry in Ghana, Finland and the United States.</h2>
                         <div className="about-copy" style={{ marginTop: 28 }}>
                             <p className="body">I am an ordained Reverend minister. My ministry began in youth leadership at Power Chapel Worldwide in Ghana, continued through pastoral roles in Finland and the United States, and has always kept a strong connection to Ghana.</p>
                             <p className="body">Alongside pastoring, much of my ministry has been rural outreach and church planting, and preaching and teaching wherever I am invited, in person and online.</p>
@@ -527,11 +470,7 @@ export function Ministry() {
             <section className="section ivory">
                 <div className="wrap">
                     <Reveal className="sec-head">
-                        <div>
-                            <p className="eyebrow">Pastoral journey</p>
-                            <h2 className="h2">From youth ministry to the pulpit.</h2>
-                        </div>
-                        <p className="body">Past ministry roles, from leading young people at Power Chapel Worldwide in Ghana to pastoring in Finland, Connecticut and New York.</p>
+                        <h2 className="h2">From youth ministry to the pulpit.</h2>
                     </Reveal>
                     <ol className="path">
                         {JOURNEY.map((j, i) => (
@@ -551,40 +490,23 @@ export function Ministry() {
                 <div className="wrap">
                     <div className="cion">
                         <Reveal>
-                            <p className="eyebrow">Rural outreach · Ghana</p>
-                            <h2 className="h2">Planting churches where few others reach.</h2>
+                            <h2 className="h2">Planting churches in rural Ghana.</h2>
                             <p className="body" style={{ marginTop: 20 }}>
                                 In 2009, I helped found the <strong style={{ color: "var(--ivory)", fontWeight: 600 }}>Calvary Intercessors Outreach Network</strong>, a ministry devoted to rural Ghana. Together we have planted more than 50 churches in communities that are often overlooked, and we carry practical care alongside the gospel.
                             </p>
-                            <div className="cion-stats">
+                            <div className="cion-two">
                                 <div>
-                                    <span className="cion-n">2009</span>
-                                    <span className="cion-l">Founding member since the start</span>
+                                    <h3>Church planting</h3>
+                                    <p>We start local congregations in rural villages, so communities have a place to gather and worship.</p>
                                 </div>
                                 <div>
-                                    <span className="cion-n">50+</span>
-                                    <span className="cion-l">Churches planted in rural Ghana</span>
+                                    <h3>Health drives</h3>
+                                    <p>We send doctors, nurses, medicine and clothing to rural communities where care and supplies are hard to come by.</p>
                                 </div>
                             </div>
                         </Reveal>
                         <Reveal delay={0.1}>
                             <OutreachField />
-                        </Reveal>
-                    </div>
-                    <div className="cion-cards">
-                        <Reveal className="cion-card" as="article">
-                            <span className="cion-icon">
-                                <Church />
-                            </span>
-                            <h3>Church planting</h3>
-                            <p>Establishing local congregations in rural villages, so communities have a place to gather, worship and grow together.</p>
-                        </Reveal>
-                        <Reveal className="cion-card" as="article" delay={0.1}>
-                            <span className="cion-icon">
-                                <Health />
-                            </span>
-                            <h3>Health drives</h3>
-                            <p>Sending doctors, nurses, medicine and clothing to rural communities in Ghana where care and supplies are hard to come by.</p>
                         </Reveal>
                     </div>
                 </div>
@@ -594,7 +516,7 @@ export function Ministry() {
                 <div className="wrap">
                     <div className="reach">
                         <Reveal>
-                            <p className="eyebrow light">Where I’ve preached</p>
+                            <h2 className="reach-h">Where I’ve preached</h2>
                             <ul className="places">
                                 {PREACHED.map((p) => (
                                     <li key={p}>{p}</li>
@@ -603,12 +525,10 @@ export function Ministry() {
                             </ul>
                         </Reveal>
                         <Reveal delay={0.1}>
-                            <p className="eyebrow light">Beyond the pulpit</p>
+                            <h2 className="reach-h">Beyond the pulpit</h2>
                             <ul className="checks">
                                 {["Webinars", "Podcasts", "Teaching", "Encouragement"].map((c) => (
-                                    <li key={c}>
-                                        <Check /> {c}
-                                    </li>
+                                    <li key={c}>{c}</li>
                                 ))}
                             </ul>
                         </Reveal>
@@ -629,14 +549,11 @@ export function NotFound() {
         <Page>
             <section className="hero nf">
                 <div className="wrap">
-                    <span className="pill">
-                        <i /> 404
-                    </span>
-                    <h1 className="h-display" style={{ margin: "28px auto 0" }}>
-                        This page took the night off.
+                    <h1 className="h-display" style={{ margin: "0 auto" }}>
+                        Page not found.
                     </h1>
                     <p className="body lede" style={{ margin: "20px auto 32px" }}>
-                        The link may be old or mistyped. Everything else is up and running.
+                        The link may be old or mistyped.
                     </p>
                     <a className="btn btn-light" href={url("/")}>
                         Back to home <Arrow />
