@@ -2,13 +2,13 @@ import * as React from "react"
 import { SITE, url } from "../site"
 
 export const PAGES = [
-    { n: "01", path: "/expertise/", label: "Expertise", blurb: "Six disciplines, one goal" },
-    { n: "02", path: "/ai-lab/", label: "AI Lab", blurb: "Where operations meet AI" },
-    { n: "03", path: "/impact/", label: "Impact", blurb: "Results that stuck" },
-    { n: "04", path: "/experience/", label: "Experience", blurb: "Thirteen years of reliability" },
-    { n: "05", path: "/ventures/", label: "Ventures", blurb: "Ramah Solutions and beyond" },
-    { n: "06", path: "/ministry/", label: "Ministry", blurb: "Faith, service and preaching" },
-    { n: "07", path: "/about/", label: "About", blurb: "The operator behind the systems" },
+    { path: "/expertise/", label: "Expertise", blurb: "Six disciplines, one goal" },
+    { path: "/ai-lab/", label: "AI Lab", blurb: "Where operations meet AI" },
+    { path: "/impact/", label: "Impact", blurb: "Results that stuck" },
+    { path: "/experience/", label: "Experience", blurb: "Thirteen years of reliability" },
+    { path: "/ventures/", label: "Ventures", blurb: "Ramah Solutions and beyond" },
+    { path: "/ministry/", label: "Ministry", blurb: "Faith, service and preaching" },
+    { path: "/about/", label: "About", blurb: "The operator behind the systems" },
 ]
 
 export const Arrow = ({ size = 15 }: { size?: number }) => (
@@ -74,13 +74,12 @@ export function Nav({ current }: { current?: string }) {
                 <ol>
                     <li>
                         <a href={url("/")} onClick={() => setOpen(false)} aria-current={!current ? "page" : undefined}>
-                            <span>00</span>Home
+                            Home
                         </a>
                     </li>
                     {PAGES.map((p) => (
                         <li key={p.path}>
                             <a href={url(p.path)} onClick={() => setOpen(false)} aria-current={current === p.path ? "page" : undefined}>
-                                <span>{p.n}</span>
                                 {p.label}
                             </a>
                         </li>
@@ -129,7 +128,7 @@ export function Reveal({ children, delay = 0, as = "div", className = "", style 
     )
 }
 
-export function PageHero({ n, label, title, lede, photo }: { n: string; label: string; title: string; lede: string; photo?: { src: string; alt: string; w: number; h: number } }) {
+export function PageHero({ label, title, lede, photo }: { label: string; title: string; lede: string; photo?: { src: string; alt: string; w: number; h: number } }) {
     return (
         <section className={"hero" + (photo ? " photo-hero" : "")}>
             <div className="hero-bg" aria-hidden="true">
@@ -139,16 +138,11 @@ export function PageHero({ n, label, title, lede, photo }: { n: string; label: s
                 <div className="veil" />
             </div>
             <div className="wrap">
-                {!photo && (
-                    <div className="hero-numeral" aria-hidden="true">
-                        {n}
-                    </div>
-                )}
                 <div className="hero-copy">
                     <Reveal>
                         <span className="pill">
                             <i />
-                            {n} · {label}
+                            {label}
                         </span>
                     </Reveal>
                     <Reveal delay={0.08}>
@@ -172,7 +166,7 @@ export function NextPage({ current }: { current: string }) {
         <section className="next">
             <a className="next-inner" href={href}>
                 <div>
-                    <p className="eyebrow">{next ? "Next · " + next.n : "That’s the tour"}</p>
+                    <p className="eyebrow">{next ? "Next" : "That’s the tour"}</p>
                     <span className="next-title">{next ? next.label : "Back to home"}</span>
                 </div>
                 <span className="round">

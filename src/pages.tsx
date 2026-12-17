@@ -136,7 +136,6 @@ export function Home() {
                         {PAGES.map((p, i) => (
                             <Reveal key={p.path} delay={i * 0.05}>
                                 <a href={url(p.path)}>
-                                    <span className="n">{p.n}</span>
                                     <span className="t">{p.label}</span>
                                     <span className="b">{p.blurb}</span>
                                     <span className="go">
@@ -164,7 +163,6 @@ export function About() {
     return (
         <Page current="/about/">
             <PageHero
-                n="07"
                 label="About"
                 title="The operator behind the systems."
                 lede="Thirteen years of keeping critical technology running, and the way of working that got me here."
@@ -291,7 +289,7 @@ export function Expertise() {
     const x = open === null ? null : XP[open]
     return (
         <Page current="/expertise/">
-            <PageHero n="01" label="Expertise" title="What I bring to every engagement." lede="Six disciplines, one goal: technology that people and businesses can rely on." />
+            <PageHero label="Expertise" title="What I bring to every engagement." lede="Six disciplines, one goal: technology that people and businesses can rely on." />
             <section className="section ivory">
                 <div className="wrap">
                     <Reveal className="sec-head">
@@ -355,7 +353,7 @@ export function Expertise() {
 export function AILab() {
     return (
         <Page current="/ai-lab/">
-            <PageHero n="02" label="AI Lab" title="Where operations meet AI." lede="How I put AI agents to work on real operational problems, with people still in charge." />
+            <PageHero label="AI Lab" title="Where operations meet AI." lede="How I put AI agents to work on real operational problems, with people still in charge." />
             <section className="section dark lab">
                 <div className="wrap lab-grid">
                     <Reveal>
@@ -383,7 +381,7 @@ export function AILab() {
 export function Impact() {
     return (
         <Page current="/impact/">
-            <PageHero n="03" label="Impact" title="Problems solved. Results that stuck." lede="Selected outcomes from global, 24/7 operations." />
+            <PageHero label="Impact" title="Problems solved. Results that stuck." lede="Selected outcomes from global, 24/7 operations." />
             <section className="section dark impact-sec">
                 <div className="wrap">
                     <Reveal className="sec-head">
@@ -406,7 +404,7 @@ export function Impact() {
 export function Experience() {
     return (
         <Page current="/experience/">
-            <PageHero n="04" label="Experience" title="Thirteen years, one through-line: reliability." lede="From database engineering to global operations leadership and founding Ramah Solutions." />
+            <PageHero label="Experience" title="Thirteen years, one through-line: reliability." lede="From database engineering to global operations leadership and founding Ramah Solutions." />
             <section className="dark ring-sec" style={{ background: "var(--ink-deep)" }} aria-label="Career timeline">
                 <div className="wrap ring-box">
                     <CareerRing />
@@ -442,7 +440,7 @@ const VENTURES = [
 export function Ventures() {
     return (
         <Page current="/ventures/">
-            <PageHero n="05" label="Ventures" title="Founder & CEO, and a builder of focused ventures." lede="Operating businesses and products in development across the United States and Ghana." />
+            <PageHero label="Ventures" title="Founder & CEO, and a builder of focused ventures." lede="Operating businesses and products in development across the United States and Ghana." />
             <section className="section dark">
                 <div className="wrap">
                     <Reveal className="sec-head">
@@ -509,7 +507,7 @@ const Health = () => (
 export function Ministry() {
     return (
         <Page current="/ministry/">
-            <PageHero n="06" label="Ministry" title="Faith, service and a life of ministry." lede="Long before my work in technology and business, ministry was a central part of my life, and it remains so today." />
+            <PageHero label="Ministry" title="Faith, service and a life of ministry." lede="Long before my work in technology and business, ministry was a central part of my life, and it remains so today." />
 
             <section className="section sand">
                 <div className="wrap min-intro">

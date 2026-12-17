@@ -306,12 +306,6 @@ button {
     text-decoration: none;
     color: var(--ivory);
   }
-  .mobile-menu li a span {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--green);
-    width: 22px;
-  }
   .mobile-menu li a[aria-current="page"] {
     color: var(--mint);
     font-style: italic;
@@ -428,18 +422,6 @@ button {
     transform: scale(0.8);
   }
 }
-.hero-numeral {
-  position: absolute;
-  right: 0;
-  top: -20px;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(120px, 18vw, 240px);
-  line-height: 1;
-  color: rgba(191, 227, 207, 0.16);
-  pointer-events: none;
-  user-select: none;
-}
 .hero h1 {
   margin-top: 28px;
   max-width: 860px;
@@ -466,9 +448,6 @@ button {
   }
   .hero .lede {
     font-size: 16.5px;
-  }
-  .hero-numeral {
-    display: none;
   }
 }
 
