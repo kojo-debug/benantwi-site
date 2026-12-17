@@ -164,7 +164,7 @@ export function About() {
     return (
         <Page current="/about/">
             <PageHero
-                n="01"
+                n="07"
                 label="About"
                 title="The operator behind the systems."
                 lede="Thirteen years of keeping critical technology running, and the way of working that got me here."
@@ -206,7 +206,7 @@ export function About() {
                                 <dt>Studied</dt>
                                 <dd>Cloud computing, UT&nbsp;Austin McCombs</dd>
                                 <dd>M.S. Technology Management, University of Bridgeport</dd>
-                                <dd>B.B.A., Haaga-Helia, Helsinki</dd>
+                                <dd>B.B.A. Business Information Technology, Haaga-Helia University of Applied Sciences, Helsinki, Finland</dd>
                             </div>
                             <div>
                                 <dt>Along the way</dt>
@@ -223,34 +223,6 @@ export function About() {
                         <h2 className="h2">I know what’s happening beneath the dashboards.</h2>
                         <p className="body">I started at the database and worked my way up. Choose a layer to see what I do there.</p>
                     </LayerStack>
-                </div>
-            </section>
-
-            <section className="section sand ab-tight">
-                <div className="wrap">
-                    <Reveal>
-                        <h2 className="h2">Beyond operations</h2>
-                    </Reveal>
-                    <div className="ab-beyond">
-                        <Reveal className="ab-panel-wrap">
-                            <a className="ab-panel ink" href={url("/ventures/")}>
-                                <h3>I build companies.</h3>
-                                <p>I lead Ramah Solutions and a portfolio of ventures across the United States and Ghana, spanning business services, contractor intelligence, property operations, education, community safety and local marketplaces.</p>
-                                <span className="go">
-                                    See the ventures <Arrow />
-                                </span>
-                            </a>
-                        </Reveal>
-                        <Reveal className="ab-panel-wrap" delay={0.08}>
-                            <a className="ab-panel paper" href={url("/ministry/")}>
-                                <h3>I serve in ministry.</h3>
-                                <p>I’m an ordained minister. In 2009 I helped found the Calvary Intercessors Outreach Network, which has planted more than 50 churches in rural Ghana.</p>
-                                <span className="go">
-                                    See my ministry <Arrow />
-                                </span>
-                            </a>
-                        </Reveal>
-                    </div>
                 </div>
             </section>
         </Page>
@@ -319,7 +291,7 @@ export function Expertise() {
     const x = open === null ? null : XP[open]
     return (
         <Page current="/expertise/">
-            <PageHero n="02" label="Expertise" title="What I bring to every engagement." lede="Six disciplines, one goal: technology that people and businesses can rely on." />
+            <PageHero n="01" label="Expertise" title="What I bring to every engagement." lede="Six disciplines, one goal: technology that people and businesses can rely on." />
             <section className="section ivory">
                 <div className="wrap">
                     <Reveal className="sec-head">
@@ -383,7 +355,7 @@ export function Expertise() {
 export function AILab() {
     return (
         <Page current="/ai-lab/">
-            <PageHero n="03" label="AI Lab" title="Where operations meet AI." lede="How I put AI agents to work on real operational problems, with people still in charge." />
+            <PageHero n="02" label="AI Lab" title="Where operations meet AI." lede="How I put AI agents to work on real operational problems, with people still in charge." />
             <section className="section dark lab">
                 <div className="wrap lab-grid">
                     <Reveal>
@@ -411,7 +383,7 @@ export function AILab() {
 export function Impact() {
     return (
         <Page current="/impact/">
-            <PageHero n="04" label="Impact" title="Problems solved. Results that stuck." lede="Selected outcomes from global, 24/7 operations." />
+            <PageHero n="03" label="Impact" title="Problems solved. Results that stuck." lede="Selected outcomes from global, 24/7 operations." />
             <section className="section dark impact-sec">
                 <div className="wrap">
                     <Reveal className="sec-head">
@@ -434,7 +406,7 @@ export function Impact() {
 export function Experience() {
     return (
         <Page current="/experience/">
-            <PageHero n="05" label="Experience" title="Thirteen years, one through-line: reliability." lede="From database engineering to global operations leadership and founding Ramah Solutions." />
+            <PageHero n="04" label="Experience" title="Thirteen years, one through-line: reliability." lede="From database engineering to global operations leadership and founding Ramah Solutions." />
             <section className="dark ring-sec" style={{ background: "var(--ink-deep)" }} aria-label="Career timeline">
                 <div className="wrap ring-box">
                     <CareerRing />
@@ -470,7 +442,7 @@ const VENTURES = [
 export function Ventures() {
     return (
         <Page current="/ventures/">
-            <PageHero n="06" label="Ventures" title="Founder & CEO, and a builder of focused ventures." lede="Operating businesses and products in development across the United States and Ghana." />
+            <PageHero n="05" label="Ventures" title="Founder & CEO, and a builder of focused ventures." lede="Operating businesses and products in development across the United States and Ghana." />
             <section className="section dark">
                 <div className="wrap">
                     <Reveal className="sec-head">
@@ -537,7 +509,7 @@ const Health = () => (
 export function Ministry() {
     return (
         <Page current="/ministry/">
-            <PageHero n="07" label="Ministry" title="Faith, service and a life of ministry." lede="Long before my work in technology and business, ministry was a central part of my life, and it remains so today." />
+            <PageHero n="06" label="Ministry" title="Faith, service and a life of ministry." lede="Long before my work in technology and business, ministry was a central part of my life, and it remains so today." />
 
             <section className="section sand">
                 <div className="wrap min-intro">

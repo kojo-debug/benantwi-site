@@ -2,13 +2,13 @@ import * as React from "react"
 import { SITE, url } from "../site"
 
 export const PAGES = [
-    { n: "01", path: "/about/", label: "About", blurb: "The operator behind the systems" },
-    { n: "02", path: "/expertise/", label: "Expertise", blurb: "Six disciplines, one goal" },
-    { n: "03", path: "/ai-lab/", label: "AI Lab", blurb: "Where operations meet AI" },
-    { n: "04", path: "/impact/", label: "Impact", blurb: "Results that stuck" },
-    { n: "05", path: "/experience/", label: "Experience", blurb: "Thirteen years of reliability" },
-    { n: "06", path: "/ventures/", label: "Ventures", blurb: "Ramah Solutions and beyond" },
-    { n: "07", path: "/ministry/", label: "Ministry", blurb: "Faith, service and preaching" },
+    { n: "01", path: "/expertise/", label: "Expertise", blurb: "Six disciplines, one goal" },
+    { n: "02", path: "/ai-lab/", label: "AI Lab", blurb: "Where operations meet AI" },
+    { n: "03", path: "/impact/", label: "Impact", blurb: "Results that stuck" },
+    { n: "04", path: "/experience/", label: "Experience", blurb: "Thirteen years of reliability" },
+    { n: "05", path: "/ventures/", label: "Ventures", blurb: "Ramah Solutions and beyond" },
+    { n: "06", path: "/ministry/", label: "Ministry", blurb: "Faith, service and preaching" },
+    { n: "07", path: "/about/", label: "About", blurb: "The operator behind the systems" },
 ]
 
 export const Arrow = ({ size = 15 }: { size?: number }) => (

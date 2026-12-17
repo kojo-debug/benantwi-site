@@ -13,7 +13,7 @@ const CERT = [
 const EDU = [
     { y: "2021", t: "Post Graduate Program in Cloud Computing", o: "The University of Texas at Austin, McCombs School of Business" },
     { y: "2017", t: "M.S. Technology Management, IT & Big Data", o: "University of Bridgeport" },
-    { y: "2014", t: "B.B.A. Business Information Technology", o: "Haaga-Helia University of Applied Sciences, Helsinki" },
+    { y: "2014", t: "B.B.A. Business Information Technology", o: "Haaga-Helia University of Applied Sciences, Helsinki, Finland" },
 ]
 
 function List({ label, rows }: { label: string; rows: { y: string; t: string; o: string }[] }) {
