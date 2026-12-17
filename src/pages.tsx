@@ -2,7 +2,6 @@ import * as React from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Page, PageHero, Reveal, PAGES, Arrow, ArrowRight, LinkedIn, useInView } from "./components/Layout"
 import GlowPortrait from "./components/GlowPortrait"
-import CareerRing from "./components/CareerRing"
 import Casebook from "./components/Casebook"
 import VentureBridge from "./components/VentureBridge"
 import SkillsMatrix from "./components/SkillsMatrix"
@@ -163,7 +162,6 @@ export function About() {
     return (
         <Page current="/about/">
             <PageHero
-                label="About"
                 title="The operator behind the systems."
                 lede="Thirteen years of keeping critical technology running, and the way of working that got me here."
                 photo={{ src: url("/ben-about.webp"), alt: "Benjamin Antwi in a navy suit and glasses", w: 1200, h: 1087 }}
@@ -289,7 +287,7 @@ export function Expertise() {
     const x = open === null ? null : XP[open]
     return (
         <Page current="/expertise/">
-            <PageHero label="Expertise" title="What I bring to every engagement." lede="Six disciplines, one goal: technology that people and businesses can rely on." />
+            <PageHero title="What I bring to every engagement." lede="Six disciplines, one goal: technology that people and businesses can rely on." />
             <section className="section ivory">
                 <div className="wrap">
                     <Reveal className="sec-head">
@@ -353,7 +351,7 @@ export function Expertise() {
 export function AILab() {
     return (
         <Page current="/ai-lab/">
-            <PageHero label="AI Lab" title="Where operations meet AI." lede="How I put AI agents to work on real operational problems, with people still in charge." />
+            <PageHero title="Where operations meet AI." lede="How I put AI agents to work on real operational problems, with people still in charge." />
             <section className="section dark lab">
                 <div className="wrap lab-grid">
                     <Reveal>
@@ -381,7 +379,7 @@ export function AILab() {
 export function Impact() {
     return (
         <Page current="/impact/">
-            <PageHero label="Impact" title="Problems solved. Results that stuck." lede="Selected outcomes from global, 24/7 operations." />
+            <PageHero title="Problems solved. Results that stuck." lede="Selected outcomes from global, 24/7 operations." />
             <section className="section dark impact-sec">
                 <div className="wrap">
                     <Reveal className="sec-head">
@@ -401,14 +399,30 @@ export function Impact() {
 }
 
 /* ================= EXPERIENCE ================= */
+const CAREER = [
+    { years: "Current", title: "Founder & CEO", org: "Ramah Solutions LLC", text: "Founded and leads an IT and AI company for startups, small businesses and home health agencies, including the Ramah AI RISE training program." },
+    { years: "2021 to present", title: "Senior IT Operations Manager (Global)", org: "Benchmark IT Services (Consultant)", text: "Leads 24/7 application and infrastructure operations for a global professional services firm’s 153-country network: global teams, major incidents, disaster recovery, change and release, and SOC 2 and IPCR audits." },
+    { years: "2020 to 2021", title: "Senior Systems Administrator", org: "SL Green Realty Corp, New York", text: "Owned system, application and Azure SQL operations, including data masking and encryption, pre-release testing and the content management workflow." },
+    { years: "2017 to 2019", title: "Senior SQL Server Database Engineer", org: "UPS IT World Headquarters, Mahwah, NJ", text: "On-call production DBA for 300+ SQL Server databases on premises and in AWS, in a SOX-governed environment." },
+    { years: "2013 to 2015", title: "Database Administrator / Project Analyst", org: "MR-Tiimi Oy, Helsinki", text: "Provided 24/7 SQL Server support and helped deliver the STGWifi rollout, from requirements through user acceptance testing." },
+]
 export function Experience() {
     return (
         <Page current="/experience/">
-            <PageHero label="Experience" title="Thirteen years, one through-line: reliability." lede="From database engineering to global operations leadership and founding Ramah Solutions." />
-            <section className="dark ring-sec" style={{ background: "var(--ink-deep)" }} aria-label="Career timeline">
-                <div className="wrap ring-box">
-                    <CareerRing />
-                </div>
+            <PageHero title="Thirteen years, one through-line: reliability." lede="From database engineering to global operations leadership and founding Ramah Solutions." />
+            <section className="section dark career-sec" aria-label="Career history">
+                <ol className="wrap career">
+                    {CAREER.map((c) => (
+                        <Reveal as="li" key={c.title + c.org}>
+                            <span className="yrs">{c.years}</span>
+                            <div>
+                                <h2>{c.title}</h2>
+                                <p className="org">{c.org}</p>
+                            </div>
+                            <p className="body">{c.text}</p>
+                        </Reveal>
+                    ))}
+                </ol>
             </section>
             <section className="section sand">
                 <div className="wrap">
@@ -440,7 +454,7 @@ const VENTURES = [
 export function Ventures() {
     return (
         <Page current="/ventures/">
-            <PageHero label="Ventures" title="Founder & CEO, and a builder of focused ventures." lede="Operating businesses and products in development across the United States and Ghana." />
+            <PageHero title="Founder & CEO, and a builder of focused ventures." lede="Operating businesses and products in development across the United States and Ghana." />
             <section className="section dark">
                 <div className="wrap">
                     <Reveal className="sec-head">
@@ -507,7 +521,7 @@ const Health = () => (
 export function Ministry() {
     return (
         <Page current="/ministry/">
-            <PageHero label="Ministry" title="Faith, service and a life of ministry." lede="Long before my work in technology and business, ministry was a central part of my life, and it remains so today." />
+            <PageHero title="Faith, service and a life of ministry." lede="Long before my work in technology and business, ministry was a central part of my life, and it remains so today." />
 
             <section className="section sand">
                 <div className="wrap min-intro">

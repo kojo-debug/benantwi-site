@@ -128,7 +128,7 @@ export function Reveal({ children, delay = 0, as = "div", className = "", style 
     )
 }
 
-export function PageHero({ label, title, lede, photo }: { label: string; title: string; lede: string; photo?: { src: string; alt: string; w: number; h: number } }) {
+export function PageHero({ title, lede, photo }: { title: string; lede: string; photo?: { src: string; alt: string; w: number; h: number } }) {
     return (
         <section className={"hero" + (photo ? " photo-hero" : "")}>
             <div className="hero-bg" aria-hidden="true">
@@ -140,15 +140,9 @@ export function PageHero({ label, title, lede, photo }: { label: string; title: 
             <div className="wrap">
                 <div className="hero-copy">
                     <Reveal>
-                        <span className="pill">
-                            <i />
-                            {label}
-                        </span>
-                    </Reveal>
-                    <Reveal delay={0.08}>
                         <h1 className="h-display balance">{title}</h1>
                     </Reveal>
-                    <Reveal delay={0.16}>
+                    <Reveal delay={0.08}>
                         <p className="body lede">{lede}</p>
                     </Reveal>
                 </div>

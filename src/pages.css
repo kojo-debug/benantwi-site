@@ -775,18 +775,62 @@
 }
 
 /* ---------- Experience ---------- */
-.ring-sec {
-  padding: 24px 40px 96px;
+.career-sec {
+  padding-top: 8px;
+  padding-bottom: 80px;
 }
-.ring-box {
-  height: 760px;
+.career {
+  list-style: none;
+  padding: 0;
+}
+.career li {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 32px;
+  align-items: baseline;
+  padding: 28px 0;
+  border-top: 1px solid rgba(191, 227, 207, 0.16);
+}
+.career li:last-child {
+  border-bottom: 1px solid rgba(191, 227, 207, 0.16);
+}
+.career .yrs {
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--green);
+}
+.career h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.career .org {
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: var(--mint);
+}
+.career .body {
+  font-size: 16px;
+  line-height: 1.6;
+}
+@media (max-width: 900px) {
+  .career li {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 24px 0;
+  }
+  .career h2 {
+    font-size: 28px;
+  }
 }
 @media (max-width: 809px) {
-  .ring-sec {
-    padding: 16px 20px 56px;
-  }
-  .ring-box {
-    height: auto;
+  .career-sec {
+    padding-top: 0;
+    padding-bottom: 56px;
   }
 }
 .skills {
@@ -1887,55 +1931,4 @@
     padding-top: 24px;
     border-top: 1px solid rgba(14, 42, 34, 0.12);
   }
-}
-
-/* Career ring on phones: tappable role chips + card */
-.ring-mobile {
-  width: 100%;
-  border-radius: 22px;
-  overflow: hidden;
-  background: radial-gradient(ellipse at 50% 0%, #0f2e24 0%, #06140f 75%);
-  border: 1px solid rgba(191, 227, 207, 0.12);
-  color: var(--ivory);
-}
-.ring-chips {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 18px 16px 4px;
-  scrollbar-width: none;
-}
-.ring-chips::-webkit-scrollbar {
-  display: none;
-}
-.ring-chips button {
-  flex: none;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border-radius: 99px;
-  font-size: 13.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  color: var(--ivory);
-  background: rgba(6, 20, 15, 0.9);
-  border: 1px solid rgba(191, 227, 207, 0.24);
-}
-.ring-chips button span {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 400;
-  opacity: 0.7;
-}
-.ring-chips button.on {
-  background: var(--ivory);
-  color: var(--ink);
-  border-color: var(--ivory);
-  box-shadow: 0 0 30px rgba(127, 211, 166, 0.4);
-}
-.ring-card {
-  padding: 24px 18px 28px;
-  min-height: 330px;
 }
