@@ -6,7 +6,7 @@ export const PAGES = [
     { path: "/ai-lab/", label: "AI Lab", blurb: "Where operations meet AI" },
     { path: "/impact/", label: "Impact", blurb: "Results that stuck" },
     { path: "/experience/", label: "Experience", blurb: "Thirteen years of reliability" },
-    { path: "/ventures/", label: "Ventures", blurb: "Ramah Solutions and beyond" },
+    { path: "/ventures/", label: "Ventures", blurb: "Ramah Solutions, AI RISE and more" },
     { path: "/ministry/", label: "Ministry", blurb: "Faith, service and preaching" },
     { path: "/about/", label: "About", blurb: "The operator behind the systems" },
 ]

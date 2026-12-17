@@ -1,6 +1,7 @@
 import * as React from "react"
 import { motion } from "framer-motion"
 import { SITE } from "../site"
+import { Arrow } from "./Layout"
 
 type V = { name: string; status: string; line: string }
 const US: V[] = [
@@ -19,7 +20,19 @@ function Hub() {
     return (
         <motion.a className="vb-hub" href={SITE.ramah} target="_blank" rel="noopener noreferrer" initial={{ opacity: 0, scale: 0.85 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.4, ease }}>
             <b>Ramah Solutions</b>
-            <span>The hub, with Ramah AI RISE</span>
+            <span>IT and AI services</span>
+        </motion.a>
+    )
+}
+
+function Rise() {
+    return (
+        <motion.a className="vb-rise" href={SITE.rise} target="_blank" rel="noopener noreferrer" initial={{ opacity: 0, y: -10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.75, ease }}>
+            <b>Ramah AI RISE</b>
+            <span>AI training for people who don’t code</span>
+            <em>
+                Join the waitlist <Arrow size={13} />
+            </em>
         </motion.a>
     )
 }
@@ -69,16 +82,20 @@ export default function VentureBridge() {
                 <Column list={US} label="Texas" sub="United States" stacked delay={0} />
                 <span className="vb-link" aria-hidden="true" />
                 <Hub />
+                <span className="vb-link short" aria-hidden="true" />
+                <Rise />
                 <span className="vb-link" aria-hidden="true" />
                 <Column list={GH} label="Ghana" sub="West Africa" stacked delay={0} />
             </div>
         )
 
-    const H = 206
+    const narrow = w < 960
+    const H = narrow ? 266 : 240
     const tx = w * 0.26
     const gx = w * 0.74
-    const y = 168
-    const hy = 66
+    const y = 178
+    const hy = 62
+    const ry = 130 // top of the AI RISE card, hung from the hub
     const arc = "M" + tx + " " + y + "Q" + w / 2 + " " + (2 * hy - y) + " " + gx + " " + y
     return (
         <div ref={ref} className="vb">
@@ -106,6 +123,7 @@ export default function VentureBridge() {
                             </circle>
                         ))}
                     </g>
+                    <path d={"M" + w / 2 + " " + hy + "V" + ry} stroke="rgba(127,211,166,.75)" strokeWidth="1.8" />
                     <path d={"M" + tx + " " + y + "V" + H + "M" + gx + " " + y + "V" + H} stroke="rgba(127,211,166,.5)" strokeDasharray="3 6" strokeWidth="1.5" />
                     {[tx, gx].map((x) => (
                         <g key={x}>
@@ -124,6 +142,9 @@ export default function VentureBridge() {
                 </p>
                 <div className="vb-hub-pos" style={{ top: hy }}>
                     <Hub />
+                </div>
+                <div className={"vb-rise-pos" + (narrow ? " narrow" : "")} style={{ top: ry }}>
+                    <Rise />
                 </div>
             </div>
             <div className="vb-cols">

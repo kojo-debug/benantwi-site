@@ -30,7 +30,7 @@ const STATS = [
     { n: 13, suffix: "", t: "Years in technology, from SQL Server engineering to global operations leadership" },
     { n: 153, suffix: "", t: "Countries in the network my team supports, 24 hours a day" },
     { n: 100, suffix: "+", t: "Offshore team members delivering through the managers I lead" },
-    { n: 7, suffix: "", t: "Ventures and products I’m building across the United States and Ghana" },
+    { n: 8, suffix: "", t: "Ventures and products I’m building across the United States and Ghana" },
 ]
 
 function CountUp({ to, suffix }: { to: number; suffix: string }) {
@@ -428,8 +428,9 @@ export function Experience() {
 }
 
 /* ================= VENTURES ================= */
-const VENTURES = [
-    { tag: "Operating · U.S.", name: "Ramah Solutions", d: "IT and AI services for startups, small and mid-sized businesses and home health agencies, plus the Ramah AI RISE training program for professionals who don’t code.", lead: true },
+const VENTURES: { tag: string; name: string; d: string; lead?: boolean; rise?: boolean; href?: string; cta?: string }[] = [
+    { tag: "Operating · U.S.", name: "Ramah Solutions", d: "IT and AI services for startups, small and mid-sized businesses and home health agencies.", lead: true, href: SITE.ramah, cta: "Visit ramahsolutions.com" },
+    { tag: "Waitlist open · U.S., online", name: "Ramah AI RISE", d: "Hands-on AI training for working professionals who don’t code. Learn to use AI with confidence and automate your own work.", rise: true, href: SITE.rise, cta: "Join the waitlist" },
     { tag: "In development · Texas", name: "BA Bids", d: "Bid intelligence for Texas contractors, so they spend less time hunting for opportunities and more time winning them." },
     { tag: "In development · U.S.", name: "KepThat", d: "A receipt tracking app that keeps receipts organized for tax time, built for freelancers and 1099 contractors." },
     { tag: "Property operations · U.S.", name: "BNI CAMs", d: "Common-area maintenance for professionally managed HOA communities." },
@@ -465,13 +466,13 @@ export function Ventures() {
                     </Reveal>
                     <div className="v-grid">
                         {VENTURES.map((v, i) => (
-                            <Reveal key={v.name} delay={(i % 2) * 0.08} className={"v-card" + (v.lead ? " lead" : "")} as="article">
+                            <Reveal key={v.name} delay={(i % 2) * 0.08} className={"v-card" + (v.lead ? " lead" : v.rise ? " rise" : "")} as="article">
                                 <span className="tag">{v.tag}</span>
                                 <h3>{v.name}</h3>
                                 <p>{v.d}</p>
-                                {v.lead && (
-                                    <a className="visit" href={SITE.ramah} target="_blank" rel="noopener noreferrer">
-                                        Visit ramahsolutions.com <Arrow />
+                                {v.href && (
+                                    <a className="visit" href={v.href} target="_blank" rel="noopener noreferrer">
+                                        {v.cta} <Arrow />
                                     </a>
                                 )}
                             </Reveal>
