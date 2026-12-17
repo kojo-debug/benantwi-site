@@ -10,7 +10,7 @@ const US: V[] = [
 ]
 const GH: V[] = [
     { name: "GhanaAlert", status: "In development", line: "Emergency alerting for families" },
-    { name: "FixAm", status: "In development", line: "Verified artisans marketplace" },
+    { name: "Ayekoo", status: "In development", line: "Verified artisans marketplace" },
     { name: "PassMate", status: "In development", line: "AI exam prep for the BECE" },
 ]
 const mono = "var(--mono)"

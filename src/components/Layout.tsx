@@ -129,9 +129,9 @@ export function Reveal({ children, delay = 0, as = "div", className = "", style 
     )
 }
 
-export function PageHero({ n, label, title, lede }: { n: string; label: string; title: string; lede: string }) {
+export function PageHero({ n, label, title, lede, photo }: { n: string; label: string; title: string; lede: string; photo?: { src: string; alt: string; w: number; h: number } }) {
     return (
-        <section className="hero">
+        <section className={"hero" + (photo ? " photo-hero" : "")}>
             <div className="hero-bg" aria-hidden="true">
                 <span className="b1" />
                 <span className="b2" />
@@ -139,21 +139,26 @@ export function PageHero({ n, label, title, lede }: { n: string; label: string; 
                 <div className="veil" />
             </div>
             <div className="wrap">
-                <div className="hero-numeral" aria-hidden="true">
-                    {n}
+                {!photo && (
+                    <div className="hero-numeral" aria-hidden="true">
+                        {n}
+                    </div>
+                )}
+                <div className="hero-copy">
+                    <Reveal>
+                        <span className="pill">
+                            <i />
+                            {n} · {label}
+                        </span>
+                    </Reveal>
+                    <Reveal delay={0.08}>
+                        <h1 className="h-display balance">{title}</h1>
+                    </Reveal>
+                    <Reveal delay={0.16}>
+                        <p className="body lede">{lede}</p>
+                    </Reveal>
                 </div>
-                <Reveal>
-                    <span className="pill">
-                        <i />
-                        {n} · {label}
-                    </span>
-                </Reveal>
-                <Reveal delay={0.08}>
-                    <h1 className="h-display balance">{title}</h1>
-                </Reveal>
-                <Reveal delay={0.16}>
-                    <p className="body lede">{lede}</p>
-                </Reveal>
+                {photo && <img className="hero-photo" src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} fetchPriority="high" />}
             </div>
         </section>
     )
