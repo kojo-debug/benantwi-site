@@ -102,18 +102,20 @@ function Mark({ id }: { id: string }) {
     )
 }
 
-export default function LayerStack() {
+export default function LayerStack({ children }: { children: React.ReactNode }) {
     const [ref, inView] = useInView<HTMLDivElement>({ threshold: 0.35 })
     const [active, setActive] = React.useState(LAYERS.length - 1)
     const uid = React.useId()
     const last = LAYERS.length - 1
     const yOf = (i: number) => {
-        let y = BASE
+        // with the top layer open nothing is lifted, so centre the closed stack
+        let y = inView && active > 0 ? BASE : BASE - (OPEN - CLOSED) / 2
         for (let k = last; k > i; k--) y -= inView && k === active ? OPEN : CLOSED
         return y
     }
     return (
         <div className="stack" ref={ref}>
+            <div className="stack-head">{children}</div>
             <svg className="stack-art" viewBox={"0 0 480 " + (BASE + S + T + 8)} aria-hidden="true">
                 {LAYERS.map((l, i) => ({ l, i }))
                     .reverse()

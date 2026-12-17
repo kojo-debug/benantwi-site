@@ -10,7 +10,6 @@ import OpsTerminal from "./components/OpsTerminal"
 import OpenBible from "./components/OpenBible"
 import OutreachField from "./components/OutreachField"
 import LayerStack from "./components/LayerStack"
-import Icon, { type IconName } from "./components/Icon"
 import { SITE, url } from "./site"
 
 const Sparkle = () => (
@@ -154,17 +153,9 @@ export function Home() {
 }
 
 /* ================= ABOUT ================= */
-const LOOK_AT: { icon: IconName; t: string }[] = [
-    { icon: "customer", t: "The customer" },
-    { icon: "workflow", t: "The workflow" },
-    { icon: "people", t: "The people responsible" },
-    { icon: "money", t: "The money" },
-    { icon: "risk", t: "The risks" },
-    { icon: "time", t: "Where time is lost" },
-]
 const PRINCIPLES = [
     { t: "Start with the real problem.", d: "Find where the work breaks down before choosing a tool." },
-    { t: "Prototype before overbuilding.", d: "Validate the idea and get a working version up, then decide what deserves a full build." },
+    { t: "Prototype before overbuilding.", d: "Get a working version up, then decide what deserves a full build." },
     { t: "Keep humans accountable.", d: "Agents watch, correlate and draft. People decide." },
     { t: "Build for trust.", d: "Recovery plans get tested, and every control has its evidence." },
     { t: "Give every venture its own focus.", d: "Each one gets its own customer and its own measures of success." },
@@ -180,20 +171,20 @@ export function About() {
                 photo={{ src: url("/ben-about.webp"), alt: "Benjamin Antwi in a navy suit and glasses", w: 1200, h: 1087 }}
             />
 
-            <section className="section sand">
+            <section className="section sand ab-tight">
                 <div className="wrap">
                     <div className="ab-intro">
                         <Reveal>
                             <h2 className="h2">I see the whole operation, then redesign how the work gets done.</h2>
-                            <p className="body">Whether I’m restoring a critical system in the middle of the night or designing a new product, I start the same way, by looking at all of it.</p>
+                            <p className="body">Whether I’m restoring a critical system in the middle of the night or designing a new product, I start by looking at all of it: the customer, the workflow, the people responsible, the money, the risks and the points where time is lost.</p>
                             <p className="body">Then I use the right mix of process, automation and AI to make the work simpler, faster and more trustworthy.</p>
                         </Reveal>
                         <Reveal delay={0.1}>
-                            <ul className="ab-look" aria-label="What I look at first">
-                                {LOOK_AT.map((l) => (
-                                    <li key={l.t}>
-                                        <Icon name={l.icon} />
-                                        <span>{l.t}</span>
+                            <ul className="ab-rules" aria-label="How I work">
+                                {PRINCIPLES.map((p) => (
+                                    <li key={p.t}>
+                                        <h3>{p.t}</h3>
+                                        <p>{p.d}</p>
                                     </li>
                                 ))}
                             </ul>
@@ -226,34 +217,16 @@ export function About() {
                 </div>
             </section>
 
-            <section className="section dark">
+            <section className="section dark ab-tight">
                 <div className="wrap">
-                    <Reveal className="sec-head">
-                        <h2 className="h2 ab-stack-title">I know what’s happening beneath the dashboards.</h2>
+                    <LayerStack>
+                        <h2 className="h2">I know what’s happening beneath the dashboards.</h2>
                         <p className="body">I started at the database and worked my way up. Choose a layer to see what I do there.</p>
-                    </Reveal>
-                    <LayerStack />
+                    </LayerStack>
                 </div>
             </section>
 
-            <section className="section ivory">
-                <div className="wrap ab-how">
-                    <Reveal className="ab-how-head">
-                        <h2 className="h2">How I work</h2>
-                        <p className="body">Five rules, whether the job is a system outage or a new company.</p>
-                    </Reveal>
-                    <ul>
-                        {PRINCIPLES.map((p) => (
-                            <Reveal as="li" key={p.t}>
-                                <h3>{p.t}</h3>
-                                <p className="body">{p.d}</p>
-                            </Reveal>
-                        ))}
-                    </ul>
-                </div>
-            </section>
-
-            <section className="section sand">
+            <section className="section sand ab-tight">
                 <div className="wrap">
                     <Reveal>
                         <h2 className="h2">Beyond operations</h2>
@@ -261,15 +234,6 @@ export function About() {
                     <div className="ab-beyond">
                         <Reveal className="ab-panel-wrap">
                             <a className="ab-panel ink" href={url("/ventures/")}>
-                                <svg className="ab-arc" viewBox="0 0 560 178" fill="none" aria-hidden="true">
-                                    <path d="M8 140C130 -20 430 -20 552 140" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 8" strokeLinecap="round" />
-                                    <circle cx="8" cy="140" r="6" fill="currentColor" />
-                                    <circle cx="552" cy="140" r="6" fill="currentColor" />
-                                    <text x="2" y="172">United States</text>
-                                    <text x="558" y="172" textAnchor="end">
-                                        Ghana
-                                    </text>
-                                </svg>
                                 <h3>I build companies.</h3>
                                 <p>I lead Ramah Solutions and a portfolio of ventures across the United States and Ghana, spanning business services, contractor intelligence, property operations, education, community safety and local marketplaces.</p>
                                 <span className="go">
@@ -279,10 +243,6 @@ export function About() {
                         </Reveal>
                         <Reveal className="ab-panel-wrap" delay={0.08}>
                             <a className="ab-panel paper" href={url("/ministry/")}>
-                                <svg className="ab-book" viewBox="0 0 200 130" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
-                                    <path d="M100 26C80 12 48 8 14 12v96c34-4 66 0 86 14 20-14 52-18 86-14V12c-34-4-66 0-86 14zM100 26v96" />
-                                    <path d="M32 36c16-1 34 1 50 8M32 56c16-1 34 1 50 8M32 76c16-1 34 1 50 8M168 36c-16-1-34 1-50 8M168 56c-16-1-34 1-50 8M168 76c-16-1-34 1-50 8" opacity=".6" />
-                                </svg>
                                 <h3>I serve in ministry.</h3>
                                 <p>I’m an ordained minister. In 2009 I helped found the Calvary Intercessors Outreach Network, which has planted more than 50 churches in rural Ghana.</p>
                                 <span className="go">
