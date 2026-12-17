@@ -1407,7 +1407,7 @@
   border-color: var(--ivory);
 }
 .v-card.lead .tag,
-.v-card .visit {
+.v-card.lead .visit {
   color: var(--green-deep);
 }
 .v-card.lead h3 {
@@ -1418,6 +1418,7 @@
   color: var(--muted-dark);
 }
 .v-card .visit {
+  color: var(--green);
   margin-top: auto;
   margin-bottom: -10px;
   padding-top: 8px;
