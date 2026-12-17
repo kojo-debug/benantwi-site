@@ -62,7 +62,7 @@ export default function CareerRing() {
         <AnimatePresence mode="wait">
             <motion.div key={sel} initial={{ opacity: 0, y: 14, filter: "blur(4px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: -10, filter: "blur(4px)" }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }} style={{ display: "flex", flexDirection: "column", gap: small ? 8 : 12, alignItems: "center", textAlign: "center" }} aria-live="polite">
                 <span style={{ fontFamily: mono, fontSize: 11.5, letterSpacing: "0.12em", color: "#7FD3A6" }}>
-                    {cur.years.toUpperCase()} · {String(sel + 1).padStart(2, "0")}/{String(n).padStart(2, "0")}
+                    {cur.years.toUpperCase()}
                 </span>
                 <h3 style={{ fontFamily: serif, fontWeight: 400, margin: 0, fontSize: small ? 28 : 42, lineHeight: 1.04, letterSpacing: "-0.01em" }}>{cur.title}</h3>
                 <span style={{ fontSize: small ? 13.5 : 15, color: "#BFE3CF", fontWeight: 500 }}>{cur.org}</span>
