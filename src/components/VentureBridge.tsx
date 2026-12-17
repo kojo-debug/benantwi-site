@@ -7,7 +7,6 @@ const US: V[] = [
     { name: "BA Bids", status: "In development", line: "Bid intelligence for contractors" },
     { name: "KepThat", status: "In development", line: "Receipt tracking for tax time" },
     { name: "BNI CAMs", status: "Property operations", line: "HOA common-area maintenance" },
-    { name: "Ramah AI RISE", status: "Training program", line: "AI training for non-coders" },
 ]
 const GH: V[] = [
     { name: "GhanaAlert", status: "In development", line: "Emergency alerting for families" },
@@ -20,7 +19,7 @@ function Hub() {
     return (
         <motion.a className="vb-hub" href={SITE.ramah} target="_blank" rel="noopener noreferrer" initial={{ opacity: 0, scale: 0.85 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.4, ease }}>
             <b>Ramah Solutions</b>
-            <span>The hub, operating today</span>
+            <span>The hub, with Ramah AI RISE</span>
         </motion.a>
     )
 }
@@ -75,11 +74,11 @@ export default function VentureBridge() {
             </div>
         )
 
-    const H = 264
+    const H = 206
     const tx = w * 0.26
     const gx = w * 0.74
-    const y = 214
-    const hy = 84
+    const y = 168
+    const hy = 66
     const arc = "M" + tx + " " + y + "Q" + w / 2 + " " + (2 * hy - y) + " " + gx + " " + y
     return (
         <div ref={ref} className="vb">
@@ -110,16 +109,16 @@ export default function VentureBridge() {
                     <path d={"M" + tx + " " + y + "V" + H + "M" + gx + " " + y + "V" + H} stroke="rgba(127,211,166,.5)" strokeDasharray="3 6" strokeWidth="1.5" />
                     {[tx, gx].map((x) => (
                         <g key={x}>
-                            <circle cx={x} cy={y} r="18" fill="rgba(127,211,166,.16)" />
-                            <circle cx={x} cy={y} r="9" fill="#7FD3A6" />
+                            <circle cx={x} cy={y} r="15" fill="rgba(127,211,166,.16)" />
+                            <circle cx={x} cy={y} r="7.5" fill="#7FD3A6" />
                         </g>
                     ))}
                 </svg>
-                <p className="vb-place left" style={{ right: w - tx + 30, top: y }}>
+                <p className="vb-place left" style={{ right: w - tx + 26, top: y }}>
                     <b>Texas</b>
                     <span>United States</span>
                 </p>
-                <p className="vb-place" style={{ left: gx + 30, top: y }}>
+                <p className="vb-place" style={{ left: gx + 26, top: y }}>
                     <b>Ghana</b>
                     <span>West Africa</span>
                 </p>

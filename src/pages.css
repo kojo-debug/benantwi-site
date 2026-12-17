@@ -1170,7 +1170,7 @@
   border-radius: 28px;
   border: 1px solid rgba(191, 227, 207, 0.14);
   background: radial-gradient(rgba(191, 227, 207, 0.1) 1px, transparent 1.4px) 0 0 / 18px 18px, #06140f;
-  padding-bottom: 32px;
+  padding-bottom: 26px;
 }
 .vb-stage {
   position: relative;
@@ -1188,8 +1188,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
-  padding: 18px 38px;
+  gap: 4px;
+  padding: 14px 34px 15px;
   border-radius: 99px;
   white-space: nowrap;
   text-decoration: none;
@@ -1200,7 +1200,7 @@
 .vb-hub b {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: 36px;
+  font-size: 31px;
   line-height: 1;
 }
 .vb-hub span {
@@ -1227,7 +1227,7 @@
   display: block;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: 46px;
+  font-size: 38px;
   line-height: 1;
 }
 .vb-place span,
@@ -1240,8 +1240,8 @@
 .vb-cols {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  padding: 0 32px;
+  gap: 16px;
+  padding: 0 26px;
 }
 .vb-col {
   display: flex;
@@ -1254,10 +1254,9 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 .vb-col li {
-  flex: 1;
   display: grid;
 }
 .vb-card {
@@ -1266,10 +1265,10 @@
   align-content: center;
   align-items: center;
   column-gap: 16px;
-  row-gap: 8px;
-  min-height: 116px;
-  padding: 20px 26px;
-  border-radius: 20px;
+  row-gap: 5px;
+  min-height: 88px;
+  padding: 14px 22px 15px;
+  border-radius: 16px;
   background: #0b211a;
   border: 1px solid rgba(191, 227, 207, 0.2);
   transition: background 0.3s, border-color 0.3s, transform 0.45s var(--ease);
@@ -1283,7 +1282,7 @@
   margin: 0;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: 36px;
+  font-size: 29px;
   line-height: 1;
 }
 .vb-status {
@@ -1295,8 +1294,8 @@
 .vb-line {
   grid-column: 1 / -1;
   margin: 0;
-  font-size: 17px;
-  line-height: 1.45;
+  font-size: 16px;
+  line-height: 1.4;
   color: rgba(246, 243, 236, 0.78);
 }
 .vb.stacked {
@@ -1304,6 +1303,11 @@
   flex-direction: column;
   align-items: center;
   padding: 30px 16px;
+}
+.stacked .vb-hub {
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 14px 24px 15px;
 }
 .stacked .vb-col {
   width: 100%;
@@ -1328,16 +1332,11 @@
 }
 @media (max-width: 1000px) {
   .vb-cols {
-    gap: 16px;
-    padding: 0 20px;
+    gap: 12px;
+    padding: 0 16px;
   }
   .vb-card {
-    grid-template-columns: 1fr;
-    padding: 20px;
-    row-gap: 7px;
-  }
-  .vb-card h3 {
-    font-size: 34px;
+    padding: 14px 18px 15px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1348,12 +1347,12 @@
 
 .v-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
 }
 .v-card {
-  border-radius: 24px;
-  padding: 32px 34px 36px;
+  border-radius: 22px;
+  padding: 24px 26px 28px;
   background: rgba(246, 243, 236, 0.04);
   border: 1px solid rgba(191, 227, 207, 0.16);
   display: flex;
@@ -1367,22 +1366,22 @@
   background: rgba(246, 243, 236, 0.07);
 }
 .v-card .tag {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--green);
 }
 .v-card h3 {
-  margin: 16px 0 0;
+  margin: 12px 0 0;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(40px, 4.4vw, 54px);
+  font-size: 38px;
   line-height: 1;
   letter-spacing: -0.01em;
 }
 .v-card p {
-  margin: 14px 0 0;
+  margin: 12px 0 0;
   max-width: 480px;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.55;
   color: rgba(246, 243, 236, 0.78);
   text-wrap: pretty;
@@ -1402,26 +1401,27 @@
   color: var(--green-deep);
 }
 .v-card.lead h3 {
-  font-size: clamp(46px, 6.4vw, 76px);
+  font-size: clamp(42px, 4.6vw, 56px);
 }
 .v-card.lead .tag {
   grid-column: 1 / -1;
 }
 .v-card.lead p {
   grid-column: 2;
-  margin-top: 22px;
+  max-width: none;
+  margin-top: 14px;
   color: var(--muted-dark);
 }
 .v-card.lead .visit {
   grid-column: 2;
   justify-self: start;
-  margin-top: 10px;
+  margin-top: 4px;
 }
 .v-card .visit {
   margin-top: 20px;
   min-height: 44px;
   font-weight: 600;
-  font-size: 17px;
+  font-size: 16px;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -1431,10 +1431,15 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+@media (max-width: 1000px) {
+  .v-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
 @media (max-width: 700px) {
   .v-grid {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 12px;
   }
   .v-card,
   .v-card.lead {
@@ -1443,9 +1448,6 @@
   }
   .v-card.lead p {
     margin-top: 14px;
-  }
-  .v-card p {
-    font-size: 17px;
   }
 }
 
