@@ -49,9 +49,12 @@ export default function CareerRing() {
     const ang = useMotionValue(FRONT - (reduce ? 0 : 1.9))
     useMotionValueEvent(ang, "change", redraw)
 
-    React.useEffect(() => {
+    React.useLayoutEffect(() => {
         const el = ref.current
-        if (!el || typeof ResizeObserver === "undefined") return
+        if (!el) return
+        const box = el.getBoundingClientRect()
+        setSize({ w: box.width, h: box.height })
+        if (typeof ResizeObserver === "undefined") return
         const ro = new ResizeObserver((e) => setSize({ w: e[0].contentRect.width, h: e[0].contentRect.height }))
         ro.observe(el)
         return () => ro.disconnect()
@@ -192,14 +195,15 @@ export default function CareerRing() {
                     </g>
                     <path d={arc(0.95)} fill="none" stroke={"url(#" + uid + "arc)"} strokeWidth="2.5" />
                     {!reduce && (
-                        <>
+                        // keyed by the path: browsers keep the old route when a running animateMotion is edited
+                        <g key={orbit}>
                             <circle r="3" fill="#BFE3CF">
                                 <animateMotion dur="24s" repeatCount="indefinite" path={orbit} />
                             </circle>
                             <circle r="2" fill="#7FD3A6" opacity=".7">
                                 <animateMotion dur="24s" begin="-11s" repeatCount="indefinite" path={orbit} />
                             </circle>
-                        </>
+                        </g>
                     )}
                 </svg>
 
