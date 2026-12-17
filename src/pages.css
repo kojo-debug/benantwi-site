@@ -1339,6 +1339,11 @@
     padding: 14px 18px 15px;
   }
 }
+@media (max-width: 370px) {
+  .vb-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .vb-dots {
     display: none;
