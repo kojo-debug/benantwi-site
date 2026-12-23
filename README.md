@@ -38,3 +38,9 @@ npm install
 npm run dev      # preview at http://localhost:5173
 npm run build    # production build in dist/
 ```
+
+## Live site since 23 December 2026
+
+The live site (branch `gh-pages`) is built from `redesign/preview.html`, not from `src/`, which holds the older design.
+To publish a change, update `redesign/preview.html`, run `python3 redesign/build.py redesign/preview.html <copy of gh-pages> out`, and copy `out` to `gh-pages`.
+The previous live site is kept in the branch `backup-live-2026-12-17`.
