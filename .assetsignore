@@ -1,0 +1,8 @@
+.git
+.wrangler
+node_modules
+wrangler.jsonc
+.assetsignore
+.nojekyll
+CNAME
+package-lock.json
